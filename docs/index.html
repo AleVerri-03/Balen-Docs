@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balèn — Support</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="mark">🎓</div>
+    <strong>Balèn</strong>
+    <nav class="site">
+      <a href="index.html" aria-current="page">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h1>Support</h1>
+<p class="lede">Balèn turns lecture recordings into structured study notes, on your device or through the AI engine you choose.</p>
+
+<div class="card accent">
+  <p style="margin:0"><strong>Need help?</strong> Write to
+  <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.
+  Please include your device model, the app version (Settings → bottom of the page)
+  and the engine you were using — it makes the answer much faster.</p>
+</div>
+
+<h2>Frequently asked</h2>
+
+<h3>Does my lecture material leave my device?</h3>
+<p>It depends on the engine you pick, and the app tells you before every run:</p>
+<ul>
+  <li><strong>Local</strong> — a model running on your own computer through LM Studio, with on-device transcription (Whisper). Nothing is sent anywhere.</li>
+  <li><strong>Managed engine</strong> (included with a subscription) — transcript and slide images go to Mistral AI, a French provider that does not train on API data.</li>
+  <li><strong>Your own API key</strong> — content goes to Google or Alibaba under your own account and their terms.</li>
+</ul>
+<p>Speech-to-text depends on the transcription you choose: Whisper runs on your device,
+Apple Speech uses Apple's speech recognition (which can use Apple's servers), and Voxtral
+sends the lecture audio to Mistral AI in the EU. Voxtral is the default on the desktop app.
+Full details in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h3>Do I need an API key?</h3>
+<p>For the cloud engines with your own key, yes — you create it with the provider
+and paste it in Settings → API Keys. The Local engine needs no key but requires
+LM Studio (or Ollama) running on your computer. The managed engine included with your plan needs no key.</p>
+
+<h3>Why does processing stop before the end?</h3>
+<p>Long lectures are processed in parts. If one part fails — connection dropped,
+quota exhausted at the provider, app closed — the notes keep what was produced and
+mark the missing part. Starting the same lecture again resumes from where it
+stopped instead of redoing everything.</p>
+
+<h3>Where are my notes stored?</h3>
+<p>On your device, as plain Markdown files, plus the extracted frames. You can
+export them as PDF or share them anywhere. They are not stored on any server of
+ours, because there is no server.</p>
+
+<h3>How do I cancel my subscription?</h3>
+<p>Subscriptions are managed by Apple, not by us: open the Settings app → tap your
+name → <strong>Subscriptions</strong> → Balèn. Cancelling there stops the
+renewal; you keep access until the end of the period you already paid for.</p>
+
+<h3>How do I delete my account?</h3>
+<p>In the app: Settings → Account &amp; subscription → <strong>Delete account</strong>.
+It removes your Apple identifier, your name and your free-trial data from the device
+and from your iCloud. Your notes are kept — they are your files.</p>
+<p>Deleting the account does <strong>not</strong> cancel a subscription: that has to be
+done from the Settings app, as described above.</p>
+
+<h3>The free trial ended. What now?</h3>
+<p>The 3-day trial gives one lecture per day. When it ends you can still open,
+read, export and share every note you already generated — that never expires. To
+process new lectures you need Plus or Pro.</p>
+
+<h2>Reporting a problem</h2>
+<p>If something failed during processing, the app can show you the log: after a run
+that did not complete, tap <em>Show the log</em>. Copying that text into your email
+tells us far more than a description ever could.</p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Balèn — <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms &amp; Conditions</a> ·
+    <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>

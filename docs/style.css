@@ -1,0 +1,191 @@
+/* Balèn — pagine pubbliche (supporto, privacy, termini).
+   Stesso design system dell'app: i valori vengono da `theme.css`, generato da
+   design/tokens.json (`node design/build.mjs`). Qui si compongono, non si
+   inventano: nessun colore, corpo o raggio scritto a mano.
+
+   Nessuna dipendenza esterna: i font sono inclusi in `fonts/`, niente CDN,
+   niente tracker. È una scelta, non una pigrizia: una privacy policy che
+   carica risorse da terzi è una contraddizione in termini. */
+
+@import url("theme.css");
+
+@font-face {
+    font-family: "Geist Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+    font-family: "Geist Variable";
+    font-style: normal;
+    font-weight: 100 900;
+    font-display: swap;
+    src: url("fonts/geist-latin-ext-wght-normal.woff2") format("woff2-variations");
+    unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C0, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--canvas); -webkit-text-size-adjust: 100%; -webkit-font-smoothing: antialiased; }
+
+body {
+    position: relative;
+    margin: 0;
+    min-height: 100vh;
+    background: var(--canvas);
+    color: var(--text);
+    font-family: var(--font-ui);
+    font-size: var(--text-headline);
+    line-height: 1.65;
+    letter-spacing: -0.006em;
+}
+
+/* Il fondo dell'app: tre luci ferme, nessun movimento. */
+body::before {
+    content: "";
+    position: fixed;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+    background:
+        radial-gradient(60rem 40rem at 15% -8%, color-mix(in srgb, var(--primary-deep) var(--aurora-violet), transparent), transparent 70%),
+        radial-gradient(50rem 36rem at 95% 22%, color-mix(in srgb, var(--brand-teal) var(--aurora-teal), transparent), transparent 70%),
+        radial-gradient(46rem 34rem at 20% 100%, color-mix(in srgb, var(--brand-pink) var(--aurora-pink), transparent), transparent 70%);
+}
+
+:focus-visible { outline: 2px solid color-mix(in srgb, var(--primary) 70%, transparent); outline-offset: 2px; }
+::selection { background: color-mix(in srgb, var(--primary) 28%, transparent); }
+
+.wrap {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: var(--space-xxl) var(--space-lg) 96px;
+}
+
+/* Barra in alto: chrome fisso, l'unico posto dove c'è il vetro. */
+header.site {
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    background: var(--glass);
+    -webkit-backdrop-filter: saturate(1.6) blur(22px);
+    backdrop-filter: saturate(1.6) blur(22px);
+    border-bottom: 0.5px solid var(--hairline);
+}
+:root { --glass: color-mix(in srgb, var(--canvas) 72%, transparent); }
+
+header.site .wrap {
+    padding-block: var(--space-sm);
+    display: flex;
+    align-items: center;
+    gap: var(--space-sm);
+    flex-wrap: wrap;
+}
+
+/* Il marchio dell'app. L'emoji nell'HTML non si vede: lo sostituisce il
+   cappello da laureato, disegnato dal CSS come quello dell'app. */
+.mark {
+    position: relative;
+    width: 30px;
+    height: 30px;
+    flex: none;
+    border-radius: var(--radius-chip);
+    font-size: 0;
+    color: var(--on-primary);
+    background: linear-gradient(135deg, var(--primary), var(--primary-deep));
+    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 35%, transparent), inset 0 0.5px 0 color-mix(in srgb, var(--paper) 35%, transparent);
+}
+.mark::after {
+    content: "";
+    position: absolute;
+    inset: 7px;
+    background: currentColor;
+    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/></svg>") center / contain no-repeat;
+    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/></svg>") center / contain no-repeat;
+}
+
+header.site strong { font-size: var(--text-headline); font-weight: 650; letter-spacing: -0.02em; }
+
+nav.site { margin-left: auto; display: flex; gap: var(--space-xs); flex-wrap: wrap; }
+nav.site a {
+    color: var(--text-2);
+    text-decoration: none;
+    font-size: var(--text-callout);
+    font-weight: 500;
+    padding: 6px 14px;
+    border-radius: 999px;
+    transition: background 0.3s var(--ease-morph), color 0.2s var(--ease-morph);
+}
+nav.site a:hover { color: var(--text); }
+nav.site a[aria-current] { color: var(--on-primary); background: linear-gradient(135deg, var(--primary), var(--primary-deep)); }
+
+h1, h2, h3 { font-weight: 700; color: var(--text); text-wrap: balance; }
+h1 { font-size: var(--text-display); line-height: 1.12; margin: 0 0 var(--space-xs); letter-spacing: -0.035em; }
+h2 { font-size: var(--text-title2); line-height: 1.25; margin: var(--space-xxl) 0 var(--space-xs); letter-spacing: -0.025em; }
+h3 { font-size: var(--text-headline); font-weight: 650; margin: var(--space-xl) 0 6px; letter-spacing: -0.015em; }
+
+.lede { color: var(--text-2); font-size: var(--text-title3); line-height: 1.5; margin: 0 0 var(--space-xl); }
+.meta { color: var(--text-2); font-size: var(--text-callout); margin: 0 0 var(--space-xl); }
+
+a { color: var(--link-blue); text-underline-offset: 0.18em; }
+a:hover { color: var(--primary); }
+
+ul { padding-left: var(--space-lg); }
+li { margin: 6px 0; }
+
+hr { border: 0; border-top: 0.5px solid var(--hairline); }
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: var(--space-md) 0;
+    font-size: var(--text-callout);
+    display: block;
+    overflow-x: auto;
+}
+th, td { text-align: left; padding: 10px var(--space-sm); border-bottom: 0.5px solid var(--hairline); vertical-align: top; }
+th { font-weight: 650; color: var(--text); }
+
+/* Il riquadro dell'app: nucleo dentro una scocca (doppio bordo). La scocca è
+   un anello di box-shadow, così non serve altro markup. */
+.card {
+    background: var(--surface);
+    border-radius: calc(var(--radius-bezel) - var(--shell-inset));
+    padding: var(--space-md) var(--space-lg);
+    margin: var(--space-xl) var(--shell-inset);
+    box-shadow:
+        inset 0 0 0 1px var(--core-rim-high),
+        0 0 0 var(--shell-inset) var(--shell),
+        0 0 0 calc(var(--shell-inset) + 1px) var(--shell-rim-low),
+        0 14px 28px color-mix(in srgb, var(--shadow-ink) 10%, transparent);
+}
+.card.accent { background: color-mix(in srgb, var(--primary) 9%, var(--surface)); }
+.card p:last-child { margin-bottom: 0; }
+
+.langs { display: flex; gap: var(--space-xs); flex-wrap: wrap; margin: 0 0 var(--space-xl); padding: 0; list-style: none; }
+.langs a {
+    display: inline-block;
+    padding: 6px 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-size: var(--text-footnote);
+    font-weight: 500;
+    color: var(--text-2);
+    background: var(--sunken);
+}
+.langs a:hover { color: var(--primary); }
+
+footer.site { border-top: 0.5px solid var(--hairline); color: var(--text-2); font-size: var(--text-footnote); }
+footer.site .wrap { padding-block: var(--space-lg); }
+
+code {
+    background: var(--sunken);
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-family: var(--font-mono);
+    font-size: 0.9em;
+}
+
+@media (prefers-reduced-motion: reduce) { nav.site a { transition: none; } }

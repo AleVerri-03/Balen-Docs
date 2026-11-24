@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balèn — Privacy Policy</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="mark">🎓</div>
+    <strong>Balèn</strong>
+    <nav class="site">
+      <a href="index.html">Support</a>
+      <a href="privacy.html" aria-current="page">Privacy</a>
+      <a href="terms.html">Terms</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h1>Privacy Policy</h1>
+<p class="meta">Version 3 · effective 7 October 2026 · applies to Balèn for iOS, iPadOS and macOS.<br>
+Changed in this version: the managed engine now passes through a relay we operate (section 4).<br>
+Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
+
+<div class="card accent">
+  <p style="margin:0 0 8px"><strong>The short version.</strong></p>
+  <ul style="margin:0">
+    <li>No analytics, no advertising, no tracking, no third-party SDK that collects data.</li>
+    <li>Your lectures and notes stay on your device, or in your own iCloud.</li>
+    <li>With a cloud engine, the content you choose to process is sent to that provider — and only for that request.</li>
+    <li>The <strong>managed engine</strong> passes through a relay we operate, which forwards your request to the AI provider and counts your monthly allowance. It keeps no content.</li>
+    <li>With the local engine and on-device transcription, nothing leaves your device at all.</li>
+  </ul>
+</div>
+
+<h2>1. Who is responsible</h2>
+<p>Balèn is developed and published by <strong>Alessandro Ferdinando Verrengia</strong>,
+an individual developer based in Italy. For any question about this policy or your
+data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p>
+
+<h2>2. What the app stores on your device</h2>
+<table>
+  <tr><th>Data</th><th>Where it lives</th></tr>
+  <tr><td>Lecture videos, audio files and PDF slides you import</td><td>App storage on your device (working copies)</td></tr>
+  <tr><td>Generated notes, extracted frames, exported PDFs</td><td>App storage; in your iCloud Drive if you enable it</td></tr>
+  <tr><td>API keys you enter</td><td>iCloud Keychain — encrypted, synced between your devices, never in plain text</td></tr>
+  <tr><td>Your Sign in with Apple identifier and display name</td><td>iCloud Keychain</td></tr>
+  <tr><td>Free-trial start date</td><td>iCloud Keychain</td></tr>
+  <tr><td>Preferences, subjects, daily usage counter, accepted terms version</td><td>Standard app preferences on the device</td></tr>
+</table>
+<p>None of this is transmitted to us. We have no way to read it.</p>
+
+<h2>3. What leaves your device, and when</h2>
+<p><strong>Speech-to-text depends on the transcription you choose</strong> in Settings:</p>
+<ul>
+  <li><strong>Whisper (WhisperKit)</strong> runs entirely on your device: the audio does not leave it.</li>
+  <li><strong>Apple Speech</strong> (the default on iPhone, iPad and Mac) uses Apple's speech recognition, which can send the audio to Apple's servers, under Apple's terms.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU). It is the default on the desktop app, and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
+</ul>
+<p>Beyond that, what changes between engines is where the notes are generated:</p>
+
+<table>
+  <tr><th>Engine</th><th>What is sent</th><th>To whom</th></tr>
+  <tr>
+    <td><strong>Local</strong> (LM Studio)</td>
+    <td>Nothing</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Voxtral transcription</strong> (optional on iPhone, iPad and Mac, default on desktop)</td>
+    <td>The lecture audio</td>
+    <td>Mistral AI, France (EU), through the relay with the included processing or directly with your own key. Under Mistral's API terms this data is not used to train their models.</td>
+  </tr>
+  <tr>
+    <td><strong>Managed engine</strong> (included with a subscription)</td>
+    <td>The transcript and the slide images</td>
+    <td>A relay we operate, which forwards them to Mistral AI, France (EU). Under Mistral's API terms this data is not used to train their models. See section 4 for what the relay does.</td>
+  </tr>
+  <tr>
+    <td><strong>Gemini or Qwen with your own API key</strong></td>
+    <td>The transcript and the slide images</td>
+    <td>Google or Alibaba, under <em>your</em> account and <em>their</em> terms. They may retain the data and process it outside the European Union.</td>
+  </tr>
+  <tr>
+    <td><strong>Gemini, whole-video mode</strong></td>
+    <td>The entire video file</td>
+    <td>Google, as above. This is the option that exposes the most.</td>
+  </tr>
+  <tr>
+    <td><strong>Course library</strong> (optional, per subject)</td>
+    <td>Part of the text of the course PDFs you add, to write the subject context; and the images of the pages with little text (code or tables pasted as pictures, scans), one page at a time, to read their text (OCR). The search index is made on your device, with a local model (Google's EmbeddingGemma, downloaded once): for the index, the text does not leave your device</td>
+    <td>Mistral AI, France (EU), through the relay with the included processing or directly with your own key. On a Mac you can have those pages read by a local model in LM Studio instead: then the images stay on your device. The PDF files are never sent whole. What stays is the extracted text with its page number, in your iCloud.</td>
+  </tr>
+</table>
+
+<p>The app shows you which of these applies <strong>before every run</strong>, and asks you
+to confirm. If you choose an engine that uses your own API key, the processing
+happens under your contract with that provider: the way they handle your data is
+governed by their policy, not by ours.</p>
+
+<p>Provider policies, for reference:
+<a href="https://mistral.ai/terms" rel="noopener">Mistral AI</a> ·
+<a href="https://ai.google.dev/gemini-api/terms" rel="noopener">Google Gemini API</a> ·
+<a href="https://www.alibabacloud.com/help/en/model-studio" rel="noopener">Alibaba Model Studio</a>.
+These change over time; check them before entrusting sensitive material to a cloud engine.</p>
+
+<h2>4. The relay for the managed engine</h2>
+<p>The managed engine is the one you can use without supplying an API key. To make
+that possible we operate a small relay: the app sends your request there, and the
+relay forwards it to Mistral using our own credentials.</p>
+
+<p>It exists for two reasons that cannot be solved on your device: the API key has
+to be kept somewhere you cannot read it, and the monthly allowance included with
+your plan has to be counted somewhere you cannot reset it.</p>
+
+<p><strong>What passes through it:</strong> the transcript and the slide images of the
+lecture you are processing, the lecture audio if you use Voxtral transcription with the
+included processing, and, if you use the course library, the text of the
+course PDFs and the images of their pages with little text, for the time it takes
+to forward them. They are not
+written to disk and not kept.</p>
+
+<p><strong>What it stores:</strong> the identifier Apple gives us for your account, and
+how much of your monthly allowance you have used. Nothing else — no content, no
+lecture names, no notes. These records are deleted automatically after about two
+months.</p>
+
+<p>The relay runs on Cloudflare Workers, in the EU region. It is used
+<strong>only</strong> by the managed engine and by Voxtral with the included processing:
+with your own API keys, or with the local engine and on-device transcription, the app
+does not contact it at all.</p>
+
+<h2>5. What we never receive</h2>
+<p>Apart from what the relay handles, described above, we do not collect: your
+notes, your API keys, your name, your email, your location, your device
+identifiers, your usage statistics, or crash reports. There is no analytics and no
+advertising SDK in the app.</p>
+
+<h2>6. Sign in with Apple</h2>
+<p>Signing in is optional and serves one purpose: anchoring the 3-day free trial so
+it cannot be restarted indefinitely. The app stores the opaque identifier Apple
+provides, plus the display name if you share it. Apple never gives us your real
+email address unless you choose to share it, and we do not ask for it.</p>
+<p>You can sign out or delete this data at any time from Settings → Account &amp;
+subscription.</p>
+
+<h2>7. Subscriptions and payments</h2>
+<p>Plus and Pro are auto-renewable subscriptions sold through the App Store.
+<strong>Apple handles the entire transaction.</strong> We never see your payment method, your
+billing address or your Apple Account. The app only asks the operating system
+whether an active subscription exists, and that check happens on the device.</p>
+
+<h2>8. iCloud</h2>
+<p>If you use the iCloud features, files go to <em>your</em> iCloud account, under your
+Apple ID. We have no access to it. Its handling is covered by
+<a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's privacy policy</a>.</p>
+
+<h2>9. Legal roles under the GDPR</h2>
+<p>When you process a lecture, <strong>you are the data controller</strong>: you decide what
+material to process and for what purpose. The app is a technical tool acting on
+your instructions, and the AI provider you select acts as a sub-processor.</p>
+<p>This matters in practice: lecture recordings can contain the voices and faces of
+teachers and other students. Making sure you are entitled to process that material
+— and that your institution allows it — is your responsibility. The app helps by
+telling you where the data goes, and by offering an engine where it goes nowhere.</p>
+
+<h2>10. Retention</h2>
+<p>Data stays on your device until you delete it: individual notes, subjects, or the
+whole app. We hold nothing, so there is nothing for us to retain or erase.
+Retention by a cloud provider you chose is governed by that provider's policy.</p>
+
+<h2>11. Your rights</h2>
+<p>Under the GDPR you have the right to access, rectify, erase and port your data,
+and to object to its processing. Because everything lives on your own device and in
+your own iCloud, you exercise most of these rights directly: the files are yours,
+in open formats, and you can read, edit, export or delete them at any time.</p>
+<p>For anything you cannot resolve on the device, write to
+<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>. You also
+have the right to lodge a complaint with your supervisory authority — in Italy, the
+<a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+<h2>12. Deleting your data</h2>
+<p>Settings → Account &amp; subscription → <strong>Delete account</strong> removes your Apple
+identifier, your display name and your trial data from the device and your iCloud
+Keychain. Notes and subjects are deliberately left alone: they are your files, not
+account data. Deleting the app removes everything it stored on the device.</p>
+<p>Deleting the account does not cancel a subscription — that is done in the Settings
+app under your name → Subscriptions.</p>
+
+<h2>13. International transfers</h2>
+<p>The local engine involves no transfer. The managed engine processes within the
+European Union. If you choose Gemini or Qwen with your own key, your content may be
+processed outside the EU, under the terms of your account with that provider.</p>
+
+<h2>14. Children</h2>
+<p>The app is intended for university students and adult learners. It is not
+directed at children and we do not knowingly process data relating to them.</p>
+
+<h2>15. Changes</h2>
+<p>If this policy changes substantially, the new version will be published here with
+a new date, and the app will ask you to accept the updated terms on launch.</p>
+
+<h2>16. Contact</h2>
+<p><a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a></p>
+
+<hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
+
+<h1 id="it">Informativa sulla privacy</h1>
+<p class="meta">Versione 3 · in vigore dal 7 ottobre 2026 · vale per Balèn su iOS, iPadOS e macOS.<br>
+Novità di questa versione: il motore gestito passa ora da un ponte che gestiamo noi (sezione 4).<br>
+Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
+
+<div class="card accent">
+  <p style="margin:0 0 8px"><strong>In breve.</strong></p>
+  <ul style="margin:0">
+    <li>Niente analytics, niente pubblicità, niente tracciamento, nessun SDK di terzi che raccolga dati.</li>
+    <li>Le tue lezioni e i tuoi appunti restano sul tuo dispositivo, o nel tuo iCloud.</li>
+    <li>Con un motore cloud, il contenuto che scegli di elaborare viene inviato a quel provider — solo per quella richiesta.</li>
+    <li>Il <strong>motore gestito</strong> passa da un ponte che gestiamo noi, che inoltra la richiesta al provider di IA e tiene il conto del credito mensile incluso nel tuo piano. Non conserva contenuti.</li>
+    <li>Con il motore locale e la trascrizione sul dispositivo non esce assolutamente nulla dal dispositivo.</li>
+  </ul>
+</div>
+
+<h2>1. Chi è il responsabile</h2>
+<p>Balèn è sviluppata e pubblicata da <strong>Alessandro Ferdinando Verrengia</strong>,
+sviluppatore individuale con sede in Italia. Per qualunque domanda su questa
+informativa o sui tuoi dati:
+<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p>
+
+<h2>2. Cosa l'app conserva sul tuo dispositivo</h2>
+<table>
+  <tr><th>Dato</th><th>Dove si trova</th></tr>
+  <tr><td>Video, file audio e slide PDF che importi</td><td>Archivio dell'app sul dispositivo (copie di lavoro)</td></tr>
+  <tr><td>Appunti generati, frame estratti, PDF esportati</td><td>Archivio dell'app; nel tuo iCloud Drive se lo attivi</td></tr>
+  <tr><td>Chiavi API che inserisci</td><td>Portachiavi iCloud — cifrate, sincronizzate tra i tuoi dispositivi, mai in chiaro</td></tr>
+  <tr><td>Identificativo e nome di Sign in with Apple</td><td>Portachiavi iCloud</td></tr>
+  <tr><td>Data d'inizio della prova gratuita</td><td>Portachiavi iCloud</td></tr>
+  <tr><td>Preferenze, materie, contatore d'uso giornaliero, versione dei termini accettata</td><td>Preferenze dell'app sul dispositivo</td></tr>
+</table>
+<p>Niente di tutto questo ci viene trasmesso. Non abbiamo alcun modo di leggerlo.</p>
+
+<h2>3. Cosa esce dal dispositivo, e quando</h2>
+<p><strong>La trascrizione del parlato dipende da quella che scegli</strong> in Impostazioni:</p>
+<ul>
+  <li><strong>Whisper (WhisperKit)</strong> gira interamente sul tuo dispositivo: l'audio non esce.</li>
+  <li><strong>Apple Speech</strong> (il predefinito su iPhone, iPad e Mac) usa il riconoscimento vocale di Apple, che può inviare l'audio ai server di Apple, alle condizioni di Apple.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE). È il predefinito nell'app desktop e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
+</ul>
+<p>Per il resto, ciò che cambia tra i motori è dove vengono generati gli appunti:</p>
+
+<table>
+  <tr><th>Motore</th><th>Cosa viene inviato</th><th>A chi</th></tr>
+  <tr>
+    <td><strong>Locale</strong> (LM Studio)</td>
+    <td>Nulla</td>
+    <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Trascrizione Voxtral</strong> (facoltativa su iPhone, iPad e Mac, predefinita su desktop)</td>
+    <td>L'audio della lezione</td>
+    <td>Mistral AI, Francia (UE), attraverso il ponte con l'elaborazione inclusa o direttamente con la tua chiave. Secondo le condizioni API di Mistral questi dati non vengono usati per addestrare i modelli.</td>
+  </tr>
+  <tr>
+    <td><strong>Motore gestito</strong> (incluso con un abbonamento)</td>
+    <td>La trascrizione e le immagini delle slide</td>
+    <td>Un ponte che gestiamo noi, che le inoltra a Mistral AI, Francia (UE). Secondo le condizioni API di Mistral questi dati non vengono usati per addestrare i modelli. Cosa fa il ponte è spiegato alla sezione 4.</td>
+  </tr>
+  <tr>
+    <td><strong>Gemini o Qwen con la tua chiave API</strong></td>
+    <td>La trascrizione e le immagini delle slide</td>
+    <td>Google o Alibaba, con il <em>tuo</em> account e le <em>loro</em> condizioni. Possono conservare i dati ed elaborarli fuori dall'Unione Europea.</td>
+  </tr>
+  <tr>
+    <td><strong>Gemini, modalità video intero</strong></td>
+    <td>L'intero file video</td>
+    <td>Google, come sopra. È l'opzione che espone di più.</td>
+  </tr>
+  <tr>
+    <td><strong>Biblioteca del corso</strong> (facoltativa, per materia)</td>
+    <td>Una parte del testo dei PDF del corso che aggiungi, per scrivere il contesto della materia; e le immagini delle pagine con poco testo (codice o tabelle incollati come immagine, scansioni), una pagina alla volta, per leggerne il testo (OCR). L'indice per la ricerca si fa sul tuo dispositivo, con un modello locale (EmbeddingGemma di Google, scaricato una volta): per l'indice il testo non esce dal dispositivo</td>
+    <td>Mistral AI, Francia (UE), tramite il ponte con l'elaborazione inclusa o direttamente con la tua chiave. Su Mac puoi far leggere quelle pagine da un modello locale in LM Studio: allora le immagini restano sul tuo dispositivo. I file PDF non vengono mai inviati per intero. Resta il testo estratto con il numero di pagina, nel tuo iCloud.</td>
+  </tr>
+</table>
+
+<p>L'app ti mostra quale di questi casi si applica <strong>prima di ogni elaborazione</strong> e
+ti chiede conferma. Se scegli un motore che usa la tua chiave API, l'elaborazione
+avviene nell'ambito del tuo contratto con quel provider: il trattamento è regolato
+dalla sua policy, non dalla nostra.</p>
+
+<h2>4. Il ponte per il motore gestito</h2>
+<p>Il motore gestito è quello che puoi usare senza fornire una chiave API. Perché
+sia possibile gestiamo un piccolo ponte: l'app gli manda la richiesta, e lui la
+inoltra a Mistral usando le nostre credenziali.</p>
+
+<p>Esiste per due ragioni che sul tuo dispositivo non si possono risolvere: la
+chiave API va tenuta dove tu non puoi leggerla, e il credito mensile incluso nel
+tuo piano va contato dove tu non puoi azzerarlo.</p>
+
+<p><strong>Cosa ci passa attraverso:</strong> la trascrizione e le immagini delle slide
+della lezione che stai elaborando, l'audio della lezione se usi la trascrizione Voxtral
+con l'elaborazione inclusa e, se usi la biblioteca del corso, il testo dei
+PDF del corso e le immagini delle loro pagine con poco testo, per il tempo
+necessario a inoltrarli. Non
+vengono scritti su disco e non vengono conservati.</p>
+
+<p><strong>Cosa conserva:</strong> l'identificativo che Apple ci fornisce per il tuo
+account e quanto hai consumato del credito mensile. Nient'altro — nessun
+contenuto, nessun nome di lezione, nessun appunto. Questi dati vengono cancellati
+automaticamente dopo circa due mesi.</p>
+
+<p>Il ponte gira su Cloudflare Workers, in regione UE. Lo usano <strong>solo</strong> il
+motore gestito e Voxtral con l'elaborazione inclusa: con le tue chiavi API, o con il
+motore locale e la trascrizione sul dispositivo, l'app non lo contatta affatto.</p>
+
+<h2>5. Cosa non riceviamo mai</h2>
+<p>A parte quanto gestisce il ponte, descritto sopra, non raccogliamo: i tuoi
+appunti, le tue chiavi API, il tuo nome, la tua email, la tua posizione, gli
+identificativi del dispositivo, statistiche d'uso o segnalazioni di crash.
+Nell'app non c'è nessun analytics e nessun SDK pubblicitario.</p>
+
+<h2>6. Sign in with Apple</h2>
+<p>L'accesso è facoltativo e ha un solo scopo: ancorare la prova gratuita di 3 giorni
+perché non possa essere riavviata all'infinito. L'app conserva l'identificativo
+opaco fornito da Apple e il nome, se scegli di condividerlo. Apple non ci comunica
+mai il tuo indirizzo email reale a meno che tu non scelga di condividerlo, e noi non
+lo chiediamo.</p>
+<p>Puoi disconnetterti o eliminare questi dati quando vuoi da Impostazioni → Account
+e abbonamento.</p>
+
+<h2>7. Abbonamenti e pagamenti</h2>
+<p>Plus e Pro sono abbonamenti a rinnovo automatico venduti tramite l'App Store.
+<strong>Apple gestisce l'intera transazione.</strong> Non vediamo mai il tuo metodo di
+pagamento, i dati di fatturazione o il tuo account Apple. L'app chiede soltanto al
+sistema operativo se esiste un abbonamento attivo, e questa verifica avviene sul
+dispositivo.</p>
+
+<h2>8. iCloud</h2>
+<p>Se usi le funzioni iCloud, i file finiscono nel <em>tuo</em> account iCloud, sotto il
+tuo Apple ID. Noi non vi abbiamo accesso. Il trattamento è regolato
+dall'<a href="https://www.apple.com/it/legal/privacy/" rel="noopener">informativa privacy di Apple</a>.</p>
+
+<h2>9. Ruoli ai sensi del GDPR</h2>
+<p>Quando elabori una lezione, <strong>il titolare del trattamento sei tu</strong>: decidi quale
+materiale trattare e per quale finalità. L'app è uno strumento tecnico che agisce su
+tue istruzioni, e il provider di IA che selezioni agisce da sub-responsabile.</p>
+<p>Non è un dettaglio formale: le registrazioni delle lezioni possono contenere voci
+e volti di docenti e altri studenti. Assicurarti di avere il diritto di trattare
+quel materiale — e che il tuo ateneo lo consenta — è una tua responsabilità. L'app
+ti aiuta dicendoti dove vanno i dati, e offrendoti un motore dove non vanno da
+nessuna parte.</p>
+
+<h2>10. Conservazione</h2>
+<p>I dati restano sul tuo dispositivo finché non li elimini: i singoli appunti, le
+materie, o l'intera app. Noi non conserviamo nulla, quindi non c'è nulla da
+cancellare presso di noi. La conservazione da parte di un provider cloud che hai
+scelto è regolata dalla policy di quel provider.</p>
+
+<h2>11. I tuoi diritti</h2>
+<p>Il GDPR ti riconosce il diritto di accesso, rettifica, cancellazione e
+portabilità, e il diritto di opporti al trattamento. Poiché tutto risiede sul tuo
+dispositivo e nel tuo iCloud, eserciti gran parte di questi diritti direttamente: i
+file sono tuoi, in formati aperti, e puoi leggerli, modificarli, esportarli o
+eliminarli quando vuoi.</p>
+<p>Per ciò che non puoi risolvere sul dispositivo, scrivi a
+<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>. Hai inoltre
+diritto di proporre reclamo all'autorità di controllo: in Italia il
+<a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
+
+<h2>12. Cancellare i tuoi dati</h2>
+<p>Impostazioni → Account e abbonamento → <strong>Elimina account</strong> rimuove
+l'identificativo Apple, il nome e i dati della prova dal dispositivo e dal tuo
+portachiavi iCloud. Appunti e materie restano volutamente al loro posto: sono file
+tuoi, non dati di account. Disinstallando l'app viene rimosso tutto ciò che aveva
+salvato sul dispositivo.</p>
+<p>La cancellazione dell'account non disdice l'abbonamento: quello si gestisce
+nell'app Impostazioni, sotto il tuo nome → Abbonamenti.</p>
+
+<h2>13. Trasferimenti extra-UE</h2>
+<p>Il motore locale non comporta alcun trasferimento. Il motore gestito elabora
+all'interno dell'Unione Europea. Se scegli Gemini o Qwen con la tua chiave, i tuoi
+contenuti possono essere elaborati fuori dall'UE, secondo le condizioni del tuo
+account presso quel provider.</p>
+
+<h2>14. Minori</h2>
+<p>L'app è pensata per studenti universitari e adulti. Non è rivolta ai minori e non
+trattiamo consapevolmente dati che li riguardino.</p>
+
+<h2>15. Modifiche</h2>
+<p>Se questa informativa cambia in modo sostanziale, la nuova versione sarà
+pubblicata qui con una nuova data e l'app ti chiederà di accettare i termini
+aggiornati all'avvio.</p>
+
+<h2>16. Contatti</h2>
+<p><a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a></p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Balèn — <a href="index.html">Support</a> ·
+    <a href="terms.html">Terms &amp; Conditions</a> ·
+    <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>
+  </div>
+</footer>
+
+</body>
+</html>
