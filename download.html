@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Balèn — Download</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="mark">🎓</div>
+    <strong>Balèn</strong>
+    <nav class="site">
+      <a href="index.html">Support</a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html">Terms</a>
+      <a href="download.html" aria-current="page">Download</a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+
+<h1>Download</h1>
+<p class="lede">Balèn for every device. <span id="version"></span></p>
+
+<div class="downloads">
+  <div class="card accent">
+    <h3>Mac, iPhone, iPad</h3>
+    <p>From the App Store.</p>
+    <a class="btn" href="https://apps.apple.com/it/app/bal%C3%A8n/id6795890365">App Store</a>
+  </div>
+  <div class="card">
+    <h3>Windows</h3>
+    <p>Installer for Windows 10 and 11 (64-bit).</p>
+    <a class="btn" href="https://github.com/AleVerri-03/Balen-Docs/releases/latest/download/Balen-Windows-Setup.exe">Download .exe</a>
+  </div>
+  <div class="card">
+    <h3>Linux — AppImage</h3>
+    <p>Runs on most distributions, no installation.</p>
+    <a class="btn" href="https://github.com/AleVerri-03/Balen-Docs/releases/latest/download/Balen-Linux.AppImage">Download AppImage</a>
+  </div>
+  <div class="card">
+    <h3>Linux — Flatpak</h3>
+    <p>Installs like any other app on your system.</p>
+    <a class="btn" href="https://github.com/AleVerri-03/Balen-Docs/releases/latest/download/Balen-Linux.flatpak">Download Flatpak</a>
+  </div>
+</div>
+
+<h2>Installing</h2>
+
+<h3>Windows</h3>
+<p>Run the installer. The installer is not code-signed yet, so Windows may show
+“Windows protected your PC”: choose <strong>More info</strong> → <strong>Run anyway</strong>.</p>
+
+<h3>Linux — AppImage</h3>
+<p>Make it executable and run it:</p>
+<pre><code>chmod +x Balen-Linux.AppImage
+./Balen-Linux.AppImage</code></pre>
+<p>On recent Ubuntu/Debian you may need <code>sudo apt install libfuse2</code> first.</p>
+
+<h3>Linux — Flatpak</h3>
+<pre><code>flatpak install --user Balen-Linux.flatpak
+flatpak run com.aiuniversity.desktop</code></pre>
+
+<h3>Verify the download</h3>
+<p>Every file on the
+<a href="https://github.com/AleVerri-03/Balen-Docs/releases/latest">release page</a> comes with a matching <code>.sha256</code> checksum file.</p>
+
+</main>
+
+<footer class="site">
+  <div class="wrap">
+    Balèn — <a href="privacy.html">Privacy Policy</a> ·
+    <a href="terms.html">Terms &amp; Conditions</a> ·
+    <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+// Shows the current version; the links above work without it.
+fetch("https://api.github.com/repos/AleVerri-03/Balen-Docs/releases/latest")
+  .then(r => r.ok ? r.json() : null)
+  .then(r => { if (r && r.tag_name) document.getElementById("version").textContent = "Windows and Linux: version " + r.tag_name.replace(/^v/, "") + "."; })
+  .catch(() => {});
+</script>
+
+</body>
+</html>
