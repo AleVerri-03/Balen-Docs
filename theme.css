@@ -1,0 +1,184 @@
+/* GENERATO DA design/tokens.json — non modificare a mano.
+ *
+ * Rigenera con:  node design/build.mjs   (da desktop/ui: npm run gen:theme)
+ *
+ * Il file dei token è l'unica fonte dei valori: cambiarli qui li farebbe
+ * divergere alla prima modifica di là, che è esattamente ciò che design/
+ * esiste per evitare. Views/Theme.swift è confrontato con i token da
+ * `node design/check.mjs`.
+ */
+
+:root {
+  color-scheme: light dark;
+
+  /* Colori — tema chiaro */
+  --primary: #5645d4;
+  --primary-pressed: #4534b3;
+  --primary-deep: #7b3ff2;
+  --link-blue: #0075de;
+  --navy: #0a1020;
+  --navy-mid: #161f3d;
+  --on-primary: #ffffff;
+  --paper: #ffffff;
+  --ink: #000000;
+  --shadow-ink: #2a2358;
+  --brand-purple: #7b3ff2;
+  --brand-pink: #d93b8f;
+  --brand-orange: #d35400;
+  --brand-teal: #0f8f88;
+  --brand-green: #18973a;
+  --brand-yellow: #b98900;
+  --slate: #63615c;
+  --charcoal: #2c2a26;
+  --canvas: #f6f5fb;
+  --surface: #ffffff;
+  --shell: #edecf2;
+  --sunken: rgb(0 0 0 / 0.045);
+  --track: rgb(44 42 38 / 0.11);
+  --shell-rim-high: rgb(255 255 255 / 0.9);
+  --shell-rim-low: rgb(44 42 38 / 0.07);
+  --core-rim-high: rgb(255 255 255 / 1);
+  --core-rim-low: rgb(44 42 38 / 0.055);
+  --hairline: rgb(44 42 38 / 0.09);
+  --shadow-wide: rgb(42 35 88 / 0.1);
+  --shadow-tight: rgb(42 35 88 / 0.06);
+  --success: #18973a;
+  --warning: #d35400;
+  --error: #d92d2d;
+  --aurora-violet: 12%;
+  --aurora-teal: 7.5%;
+  --aurora-pink: 5.5%;
+  --grain-opacity: 0.05;
+
+  /* Ruoli del testo, raggi, spaziature, scocca, moto */
+  --text: var(--charcoal);
+  --text-2: var(--slate);
+  --text-3: color-mix(in srgb, var(--slate) 72%, transparent);
+  --console-error: #ff736e;
+  --console-success: #66d97f;
+  --console-warning: #ffb257;
+  --console-info: #6fd8e8;
+  --console-text: #dbdbdb;
+  --radius-bezel: 30px;
+  --radius-panel: 24px;
+  --radius-card: 18px;
+  --radius-button: 14px;
+  --radius-chip: 9px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 22px;
+  --space-xl: 32px;
+  --space-xxl: 44px;
+  --space-section: 56px;
+  --shell-inset: 6px;
+  --ease-morph: cubic-bezier(0.32, 0.72, 0, 1);
+  --ease-press: cubic-bezier(0.34, 1.56, 0.64, 1);
+  --ease-breathe: cubic-bezier(0.45, 0, 0.55, 1);
+
+  /* Miniature della scelta del tema (mostrano entrambe le palette) */
+  --swatch-light-canvas: #f6f5fb;
+  --swatch-light-surface: #ffffff;
+  --swatch-light-primary: #5645d4;
+  --swatch-dark-canvas: #08080c;
+  --swatch-dark-surface: #15151c;
+  --swatch-dark-primary: #9b8cff;
+
+  /* Tipografia: pile di font e scala per ruoli (misure «pointer») */
+  --font-ui: "Geist Variable", "Geist", system-ui, -apple-system, "Segoe UI", "PingFang SC", "Noto Sans CJK SC", "Microsoft YaHei", sans-serif;
+  --font-editorial: "Newsreader Variable", "Newsreader", "New York", Georgia, "Songti SC", "Noto Serif CJK SC", serif;
+  --font-mono: "Geist Mono Variable", "Geist Mono", ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+  --text-micro: 10px;
+  --text-caption: 12px;
+  --text-footnote: 13px;
+  --text-body: 14px;
+  --text-callout: 15px;
+  --text-headline: 17px;
+  --text-title3: 20px;
+  --text-title2: 22px;
+  --text-title: 28px;
+  --text-display: 34px;
+}
+
+/* Tema scuro: il sistema decide, oppure lo decide l'utente con [data-theme]. */
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --primary: #9b8cff;
+    --primary-pressed: #8272f0;
+    --primary-deep: #6d4df6;
+    --link-blue: #4da3f0;
+    --navy: #0a1020;
+    --navy-mid: #161f3d;
+    --on-primary: #ffffff;
+    --paper: #ffffff;
+    --ink: #000000;
+    --shadow-ink: #2a2358;
+    --brand-purple: #a98bff;
+    --brand-pink: #ff8fc8;
+    --brand-orange: #ffa365;
+    --brand-teal: #4fd6cc;
+    --brand-green: #5ada78;
+    --brand-yellow: #f3d06a;
+    --slate: #a3a09a;
+    --charcoal: #ece9e3;
+    --canvas: #08080c;
+    --surface: #15151c;
+    --shell: #141418;
+    --sunken: rgb(0 0 0 / 0.28);
+    --track: rgb(0 0 0 / 0.35);
+    --shell-rim-high: rgb(255 255 255 / 0.12);
+    --shell-rim-low: rgb(0 0 0 / 0.35);
+    --core-rim-high: rgb(255 255 255 / 0.09);
+    --core-rim-low: rgb(0 0 0 / 0.22);
+    --hairline: rgb(255 255 255 / 0.1);
+    --shadow-wide: rgb(0 0 0 / 0.55);
+    --shadow-tight: rgb(0 0 0 / 0.4);
+    --success: #5ada78;
+    --warning: #ffa365;
+    --error: #ff6b6b;
+    --aurora-violet: 24%;
+    --aurora-teal: 15%;
+    --aurora-pink: 11%;
+    --grain-opacity: 0.075;
+  }
+}
+
+:root[data-theme="dark"] {
+  --primary: #9b8cff;
+  --primary-pressed: #8272f0;
+  --primary-deep: #6d4df6;
+  --link-blue: #4da3f0;
+  --navy: #0a1020;
+  --navy-mid: #161f3d;
+  --on-primary: #ffffff;
+  --paper: #ffffff;
+  --ink: #000000;
+  --shadow-ink: #2a2358;
+  --brand-purple: #a98bff;
+  --brand-pink: #ff8fc8;
+  --brand-orange: #ffa365;
+  --brand-teal: #4fd6cc;
+  --brand-green: #5ada78;
+  --brand-yellow: #f3d06a;
+  --slate: #a3a09a;
+  --charcoal: #ece9e3;
+  --canvas: #08080c;
+  --surface: #15151c;
+  --shell: #141418;
+  --sunken: rgb(0 0 0 / 0.28);
+  --track: rgb(0 0 0 / 0.35);
+  --shell-rim-high: rgb(255 255 255 / 0.12);
+  --shell-rim-low: rgb(0 0 0 / 0.35);
+  --core-rim-high: rgb(255 255 255 / 0.09);
+  --core-rim-low: rgb(0 0 0 / 0.22);
+  --hairline: rgb(255 255 255 / 0.1);
+  --shadow-wide: rgb(0 0 0 / 0.55);
+  --shadow-tight: rgb(0 0 0 / 0.4);
+  --success: #5ada78;
+  --warning: #ffa365;
+  --error: #ff6b6b;
+  --aurora-violet: 24%;
+  --aurora-teal: 15%;
+  --aurora-pink: 11%;
+  --grain-opacity: 0.075;
+}
