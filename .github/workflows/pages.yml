@@ -104,8 +104,10 @@ jobs:
             echo "IsRuntime=false"
             echo "RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo"
             if [ -n "$GPG_B64" ]; then echo "GPGKey=$GPG_B64"; fi
-          } > _site/flatpak/com.aiuniversity.desktop.flatpakref
-          cat _site/flatpak/com.aiuniversity.desktop.flatpakref | cut -c1-120
+          } > _site/flatpak/Balen.flatpakref
+          # Il nome vecchio resta, per chi ha già scaricato o linkato il file.
+          cp _site/flatpak/Balen.flatpakref _site/flatpak/com.aiuniversity.desktop.flatpakref
+          cut -c1-120 _site/flatpak/Balen.flatpakref
           du -sh _site
 
       - uses: actions/configure-pages@v5
