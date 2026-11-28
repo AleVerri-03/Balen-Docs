@@ -84,26 +84,15 @@ header.site .wrap {
     flex-wrap: wrap;
 }
 
-/* Il marchio dell'app. L'emoji nell'HTML non si vede: lo sostituisce il
-   cappello da laureato, disegnato dal CSS come quello dell'app. */
+/* Il marchio dell'app: l'icona vera (icon.png, la stessa dell'App Store e dei
+   pacchetti desktop). L'emoji nell'HTML non si vede. */
 .mark {
-    position: relative;
-    width: 30px;
-    height: 30px;
+    width: 32px;
+    height: 32px;
     flex: none;
-    border-radius: var(--radius-chip);
     font-size: 0;
-    color: var(--on-primary);
-    background: linear-gradient(135deg, var(--primary), var(--primary-deep));
-    box-shadow: 0 3px 10px color-mix(in srgb, var(--primary) 35%, transparent), inset 0 0.5px 0 color-mix(in srgb, var(--paper) 35%, transparent);
-}
-.mark::after {
-    content: "";
-    position: absolute;
-    inset: 7px;
-    background: currentColor;
-    -webkit-mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/></svg>") center / contain no-repeat;
-    mask: url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'><path d='M21.42 10.922a1 1 0 0 0-.019-1.838L12.83 5.18a2 2 0 0 0-1.66 0L2.6 9.08a1 1 0 0 0 0 1.832l8.57 3.908a2 2 0 0 0 1.66 0z'/><path d='M22 10v6'/><path d='M6 12.5V16a6 3 0 0 0 12 0v-3.5'/></svg>") center / contain no-repeat;
+    background: url("icon.png") center / contain no-repeat;
+    filter: drop-shadow(0 3px 8px color-mix(in srgb, var(--primary) 30%, transparent));
 }
 
 header.site strong { font-size: var(--text-headline); font-weight: 650; letter-spacing: -0.02em; }

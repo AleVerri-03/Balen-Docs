@@ -36,7 +36,7 @@ jobs:
       - name: Pagine del sito
         run: |
           mkdir _site
-          cp -R index.html privacy.html terms.html download.html style.css theme.css fonts .nojekyll _site/
+          cp -R index.html privacy.html terms.html download.html style.css theme.css icon.png apple-touch-icon.png fonts .nojekyll _site/
 
       - name: Deposito Flatpak
         env:
