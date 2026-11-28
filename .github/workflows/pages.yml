@@ -1,0 +1,116 @@
+name: Deploy site
+
+# Pubblica il sito (pagine in radice) e il deposito Flatpak di Balèn su GitHub Pages.
+# Il deposito si ricostruisce a ogni esecuzione dal file `Balen-Linux.flatpak`
+# dell'ULTIMA Release (così la fonte è una sola e non ci sono file binari nella
+# storia di git). Parte da sola quando cambia il sito, o quando la pipeline di
+# rilascio (repo AI_University) pubblica una Release e manda `release-published`.
+# Se in Actions secrets c'è FLATPAK_GPG_PRIVATE_KEY il deposito è firmato,
+# altrimenti no (e `.flatpakrepo` dice GPGVerify=false).
+
+on:
+  push:
+    branches: [main]
+  repository_dispatch:
+    types: [release-published]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Pagine del sito
+        run: |
+          mkdir _site
+          cp -R index.html privacy.html terms.html download.html style.css theme.css fonts .nojekyll _site/
+
+      - name: Deposito Flatpak
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FLATPAK_GPG_PRIVATE_KEY: ${{ secrets.FLATPAK_GPG_PRIVATE_KEY }}
+        run: |
+          set -euo pipefail
+          SITE="https://aleverri-03.github.io/Balen-Docs"
+          mkdir dl
+          if ! gh release download --repo "$GITHUB_REPOSITORY" --pattern 'Balen-Linux.flatpak' --dir dl; then
+            echo "Nessun Balen-Linux.flatpak nell'ultima Release: il sito esce senza deposito Flatpak"
+            exit 0
+          fi
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq flatpak ostree gnupg
+
+          SIGN=()
+          GPG_B64=""
+          if [ -n "${FLATPAK_GPG_PRIVATE_KEY:-}" ]; then
+            export GNUPGHOME="$(mktemp -d)"; chmod 700 "$GNUPGHOME"
+            echo "$FLATPAK_GPG_PRIVATE_KEY" | gpg --batch --import 2>/dev/null
+            KEYID="$(gpg --list-secret-keys --with-colons | awk -F: '/^fpr/ {print $10; exit}')"
+            SIGN=(--gpg-sign="$KEYID" --gpg-homedir="$GNUPGHOME")
+            gpg --export "$KEYID" > pub.gpg
+            GPG_B64="$(base64 -w0 pub.gpg)"
+            echo "Deposito FIRMATO con la chiave $KEYID"
+          else
+            echo "Deposito NON firmato (manca il secret FLATPAK_GPG_PRIVATE_KEY)"
+          fi
+
+          ostree init --repo=repo --mode=archive-z2
+          flatpak build-import-bundle "${SIGN[@]}" repo dl/Balen-Linux.flatpak
+          flatpak build-update-repo "${SIGN[@]}" repo
+          ostree refs --repo=repo
+          REF="$(ostree refs --repo=repo | grep '^app/com.aiuniversity.desktop/' | head -1)"
+          test -n "$REF" || { echo "Nel deposito manca il ref dell'app"; exit 1; }
+          BRANCH="${REF##*/}"
+
+          # Prova: il deposito si legge come lo leggerà un utente.
+          if [ -n "$GPG_B64" ]; then
+            flatpak --user remote-add --if-not-exists --gpg-import=pub.gpg balen-test "file://$PWD/repo"
+          else
+            flatpak --user remote-add --if-not-exists --no-gpg-verify balen-test "file://$PWD/repo"
+          fi
+          flatpak --user remote-ls balen-test --app | tee remote-ls.txt
+          grep -q com.aiuniversity.desktop remote-ls.txt || { echo "L'app non compare nel deposito"; exit 1; }
+
+          mkdir -p _site/flatpak
+          cp -R repo _site/flatpak/repo
+          {
+            echo "[Flatpak Repo]"
+            echo "Title=Balèn"
+            echo "Url=$SITE/flatpak/repo/"
+            echo "Homepage=$SITE/"
+            echo "Comment=Balèn, app desktop"
+            if [ -n "$GPG_B64" ]; then echo "GPGKey=$GPG_B64"; else echo "GPGVerify=false"; fi
+          } > _site/flatpak/balen.flatpakrepo
+          {
+            echo "[Flatpak Ref]"
+            echo "Title=Balèn"
+            echo "Name=com.aiuniversity.desktop"
+            echo "Branch=$BRANCH"
+            echo "Url=$SITE/flatpak/repo/"
+            echo "SuggestRemoteName=balen"
+            echo "IsRuntime=false"
+            echo "RuntimeRepo=https://dl.flathub.org/repo/flathub.flatpakrepo"
+            if [ -n "$GPG_B64" ]; then echo "GPGKey=$GPG_B64"; fi
+          } > _site/flatpak/com.aiuniversity.desktop.flatpakref
+          cat _site/flatpak/com.aiuniversity.desktop.flatpakref | cut -c1-120
+          du -sh _site
+
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
