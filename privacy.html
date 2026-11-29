@@ -61,9 +61,9 @@ data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p
 <h2>3. What leaves your device, and when</h2>
 <p><strong>Speech-to-text depends on the transcription you choose</strong> in Settings:</p>
 <ul>
-  <li><strong>Whisper (WhisperKit)</strong> runs entirely on your device: the audio does not leave it.</li>
+  <li><strong>Whisper</strong> (WhisperKit on iPhone, iPad and Mac, whisper.cpp on Windows and Linux) runs entirely on your device: the audio does not leave it. On Windows and Linux its model is downloaded once, the first time it is needed, from our server or from Hugging Face; the download carries no data about you or your lectures.</li>
   <li><strong>Apple Speech</strong> (the default on iPhone, iPad and Mac) uses Apple's speech recognition, which can send the audio to Apple's servers, under Apple's terms.</li>
-  <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU). It is the default on the desktop app, and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU). It is the default on the desktop app with a subscription (without one, the desktop app transcribes with Whisper), and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
 </ul>
 <p>Beyond that, what changes between engines is where the notes are generated:</p>
 
@@ -266,9 +266,9 @@ informativa o sui tuoi dati:
 <h2>3. Cosa esce dal dispositivo, e quando</h2>
 <p><strong>La trascrizione del parlato dipende da quella che scegli</strong> in Impostazioni:</p>
 <ul>
-  <li><strong>Whisper (WhisperKit)</strong> gira interamente sul tuo dispositivo: l'audio non esce.</li>
+  <li><strong>Whisper</strong> (WhisperKit su iPhone, iPad e Mac, whisper.cpp su Windows e Linux) gira interamente sul tuo dispositivo: l'audio non esce. Su Windows e Linux il suo modello si scarica una volta, la prima volta che serve, dal nostro server o da Hugging Face; il download non porta nessun dato su di te o sulle tue lezioni.</li>
   <li><strong>Apple Speech</strong> (il predefinito su iPhone, iPad e Mac) usa il riconoscimento vocale di Apple, che può inviare l'audio ai server di Apple, alle condizioni di Apple.</li>
-  <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE). È il predefinito nell'app desktop e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE). È il predefinito nell'app desktop con un abbonamento (senza, l'app desktop trascrive con Whisper) e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
 </ul>
 <p>Per il resto, ciò che cambia tra i motori è dove vengono generati gli appunti:</p>
 
