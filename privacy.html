@@ -26,8 +26,8 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 3 · effective 7 October 2026 · applies to Balèn for iOS, iPadOS and macOS.<br>
-Changed in this version: the managed engine now passes through a relay we operate (section 4).<br>
+<p class="meta">Version 4 · effective 29 November 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+Changed in this version: the relay also keeps the App Store transaction number of a subscription, to check it with Apple so your plan works on every device (section 4).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
 <div class="card accent">
@@ -136,15 +136,23 @@ course PDFs and the images of their pages with little text, for the time it take
 to forward them. They are not
 written to disk and not kept.</p>
 
-<p><strong>What it stores:</strong> the identifier Apple gives us for your account, and
-how much of your monthly allowance you have used. Nothing else — no content, no
-lecture names, no notes. These records are deleted automatically after about two
-months.</p>
+<p><strong>What it stores:</strong> the identifier Apple gives us for your account,
+how much of your monthly allowance you have used and, if you have a subscription,
+its App Store transaction number. Nothing else — no content, no lecture names, no
+notes. These records are deleted automatically about two months after you last use
+the app.</p>
 
-<p>The relay runs on Cloudflare Workers, in the EU region. It is used
-<strong>only</strong> by the managed engine and by Voxtral with the included processing:
-with your own API keys, or with the local engine and on-device transcription, the app
-does not contact it at all.</p>
+<p><strong>Why the transaction number:</strong> the Windows and Linux apps cannot read
+App Store purchases themselves. With that number the relay asks Apple (App Store
+Server API) whether your subscription is still active, at most once every few hours,
+so your plan is the same on every device. Apple already has this number; we send it
+nothing else.</p>
+
+<p>The relay runs on Cloudflare Workers, in the EU region. It is used by the managed
+engine and by Voxtral with the included processing, and, once you have signed in with
+Apple, by the app to read your plan, the allowance left and your account code. With
+your own API keys, or with the local engine and on-device transcription, and without
+signing in, the app does not contact it at all.</p>
 
 <h2>5. What we never receive</h2>
 <p>Apart from what the relay handles, described above, we do not collect: your
@@ -222,8 +230,8 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 3 · in vigore dal 7 ottobre 2026 · vale per Balèn su iOS, iPadOS e macOS.<br>
-Novità di questa versione: il motore gestito passa ora da un ponte che gestiamo noi (sezione 4).<br>
+<p class="meta">Versione 4 · in vigore dal 29 novembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+Novità di questa versione: il ponte conserva anche il numero di transazione dell'App Store di un abbonamento, per verificarlo presso Apple così che il piano valga su ogni dispositivo (sezione 4).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
 <div class="card accent">
@@ -328,13 +336,22 @@ necessario a inoltrarli. Non
 vengono scritti su disco e non vengono conservati.</p>
 
 <p><strong>Cosa conserva:</strong> l'identificativo che Apple ci fornisce per il tuo
-account e quanto hai consumato del credito mensile. Nient'altro — nessun
-contenuto, nessun nome di lezione, nessun appunto. Questi dati vengono cancellati
-automaticamente dopo circa due mesi.</p>
+account, quanto hai consumato del credito mensile e, se hai un abbonamento, il suo
+numero di transazione dell'App Store. Nient'altro — nessun contenuto, nessun nome di
+lezione, nessun appunto. Questi dati vengono cancellati automaticamente circa due
+mesi dopo l'ultimo utilizzo dell'app.</p>
 
-<p>Il ponte gira su Cloudflare Workers, in regione UE. Lo usano <strong>solo</strong> il
-motore gestito e Voxtral con l'elaborazione inclusa: con le tue chiavi API, o con il
-motore locale e la trascrizione sul dispositivo, l'app non lo contatta affatto.</p>
+<p><strong>Perché il numero di transazione:</strong> le app per Windows e Linux non
+possono leggere da sole gli acquisti dell'App Store. Con quel numero il ponte chiede
+ad Apple (App Store Server API) se il tuo abbonamento è ancora attivo, al massimo una
+volta ogni qualche ora, così il piano è lo stesso su ogni dispositivo. Apple quel
+numero lo ha già; non le mandiamo nient'altro.</p>
+
+<p>Il ponte gira su Cloudflare Workers, in regione UE. Lo usano il motore gestito e
+Voxtral con l'elaborazione inclusa e, dopo l'accesso con Apple, l'app per leggere il
+tuo piano, il credito rimasto e il codice account. Con le tue chiavi API, o con il
+motore locale e la trascrizione sul dispositivo, e senza accesso, l'app non lo
+contatta affatto.</p>
 
 <h2>5. Cosa non riceviamo mai</h2>
 <p>A parte quanto gestisce il ponte, descritto sopra, non raccogliamo: i tuoi
