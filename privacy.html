@@ -26,8 +26,8 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 4 · effective 29 November 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
-Changed in this version: the relay also keeps the App Store transaction number of a subscription, to check it with Apple so your plan works on every device (section 4).<br>
+<p class="meta">Version 5 · effective 9 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+Changed in this version: where the audio goes with each transcriber (section 3); for the account data kept by the relay we are the data controller, with the legal bases, the retention period and how to ask for access or deletion (sections 4, 9, 10 and 11); Cloudflare as our processor, the Telegram bot, and no more claim that the relay runs in the EU (sections 4 and 13).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
 <div class="card accent">
@@ -37,14 +37,16 @@ Italian version below — <a href="#it">vai alla versione italiana</a>. In case 
     <li>Your lectures and notes stay on your device, or in your own iCloud.</li>
     <li>With a cloud engine, the content you choose to process is sent to that provider — and only for that request.</li>
     <li>The <strong>managed engine</strong> passes through a relay we operate, which forwards your request to the AI provider and counts your monthly allowance. It keeps no content.</li>
-    <li>With the local engine and on-device transcription, nothing leaves your device at all.</li>
+    <li>With the local engine and Whisper transcription, nothing leaves your device at all.</li>
   </ul>
 </div>
 
-<h2>1. Who is responsible</h2>
+<h2>1. Who is the controller</h2>
 <p>Balèn is developed and published by <strong>Alessandro Ferdinando Verrengia</strong>,
 an individual developer based in Italy. For any question about this policy or your
-data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p>
+data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.
+He is the data controller for the account data kept by the relay (section 4); for the
+content of your lectures, see section 9.</p>
 
 <h2>2. What the app stores on your device</h2>
 <table>
@@ -62,8 +64,8 @@ data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p
 <p><strong>Speech-to-text depends on the transcription you choose</strong> in Settings:</p>
 <ul>
   <li><strong>Whisper</strong> (WhisperKit on iPhone, iPad and Mac, whisper.cpp on Windows and Linux) runs entirely on your device: the audio does not leave it. On Windows and Linux its model is downloaded once, the first time it is needed, from our server or from Hugging Face; the download carries no data about you or your lectures.</li>
-  <li><strong>Apple Speech</strong> (the default on iPhone, iPad and Mac) uses Apple's speech recognition, which can send the audio to Apple's servers, under Apple's terms.</li>
-  <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU). It is the default on the desktop app with a subscription (without one, the desktop app transcribes with Whisper), and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
+  <li><strong>Apple Speech</strong> (iPhone, iPad and Mac) uses Apple's speech recognition, which can send the audio to Apple's servers, under Apple's terms.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU), through our relay with the included processing or directly with your own Mistral key. It is the default when the included processing is available (on the desktop app, with a subscription; without one, the desktop app transcribes with Whisper), and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
 </ul>
 <p>Beyond that, what changes between engines is where the notes are generated:</p>
 
@@ -75,7 +77,7 @@ data: <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p
     <td>—</td>
   </tr>
   <tr>
-    <td><strong>Voxtral transcription</strong> (optional on iPhone, iPad and Mac, default on desktop)</td>
+    <td><strong>Voxtral transcription</strong> (default when the included processing is available)</td>
     <td>The lecture audio</td>
     <td>Mistral AI, France (EU), through the relay with the included processing or directly with your own key. Under Mistral's API terms this data is not used to train their models.</td>
   </tr>
@@ -136,11 +138,18 @@ course PDFs and the images of their pages with little text, for the time it take
 to forward them. They are not
 written to disk and not kept.</p>
 
-<p><strong>What it stores:</strong> the identifier Apple gives us for your account,
-how much of your monthly allowance you have used and, if you have a subscription,
-its App Store transaction number. Nothing else — no content, no lecture names, no
-notes. These records are deleted automatically about two months after you last use
-the app.</p>
+<p><strong>What it stores:</strong> the identifier Apple gives us for your account and
+the account code derived from it, how much of your monthly allowance you have used
+and, if you have a subscription, its App Store transaction number. Nothing else — no
+content, no lecture names, no notes. These records are deleted automatically about
+two months after you last use the app.</p>
+
+<p><strong>Gifted plans and promo codes:</strong> if you receive a gifted plan or redeem a
+promo code, the relay keeps the plan, its end date and the code under your account
+code until one week after the gift ends. Promo codes can be redeemed through our
+Telegram bot: in that case the relay also records your numeric Telegram ID next to the
+code, to stop the same person from redeeming it more than once, until the promo code is
+deleted. Your messages to the bot pass through Telegram, under Telegram's terms.</p>
 
 <p><strong>Why the transaction number:</strong> the Windows and Linux apps cannot read
 App Store purchases themselves. With that number the relay asks Apple (App Store
@@ -148,10 +157,13 @@ Server API) whether your subscription is still active, at most once every few ho
 so your plan is the same on every device. Apple already has this number; we send it
 nothing else.</p>
 
-<p>The relay runs on Cloudflare Workers, in the EU region. It is used by the managed
+<p>The relay runs on Cloudflare Workers, and its records are kept in Cloudflare's
+storage. Cloudflare acts as our processor; its network may run the relay and keep
+these records on servers outside the European Union, with the safeguards the GDPR
+requires for such transfers. It is used by the managed
 engine and by Voxtral with the included processing, and, once you have signed in with
 Apple, by the app to read your plan, the allowance left and your account code. With
-your own API keys, or with the local engine and on-device transcription, and without
+your own API keys, or with the local engine and Whisper transcription, and without
 signing in, the app does not contact it at all.</p>
 
 <h2>5. What we never receive</h2>
@@ -171,8 +183,10 @@ subscription.</p>
 <h2>7. Subscriptions and payments</h2>
 <p>Plus and Pro are auto-renewable subscriptions sold through the App Store.
 <strong>Apple handles the entire transaction.</strong> We never see your payment method, your
-billing address or your Apple Account. The app only asks the operating system
-whether an active subscription exists, and that check happens on the device.</p>
+billing address or your Apple Account. On iPhone, iPad and Mac the app asks the
+operating system whether an active subscription exists, and that check happens on the
+device; so that your plan also works on the computer apps, the relay keeps the
+subscription's transaction number (section 4).</p>
 
 <h2>8. iCloud</h2>
 <p>If you use the iCloud features, files go to <em>your</em> iCloud account, under your
@@ -187,19 +201,31 @@ your instructions, and the AI provider you select acts as a sub-processor.</p>
 teachers and other students. Making sure you are entitled to process that material
 — and that your institution allows it — is your responsibility. The app helps by
 telling you where the data goes, and by offering an engine where it goes nowhere.</p>
+<p><strong>Account data kept by the relay</strong> (section 4) is different: we decide why
+and how it is processed, so <strong>we are its data controller</strong>. Legal bases: the
+performance of the contract with you, to provide the service and count your allowance
+(Art. 6(1)(b) GDPR), and our legitimate interest in preventing abuse of the free trial,
+of the allowance and of promo codes (Art. 6(1)(f) GDPR). Cloudflare processes it on
+our behalf.</p>
 
 <h2>10. Retention</h2>
 <p>Data stays on your device until you delete it: individual notes, subjects, or the
-whole app. We hold nothing, so there is nothing for us to retain or erase.
-Retention by a cloud provider you chose is governed by that provider's policy.</p>
+whole app. The relay keeps no content; the account data it keeps is deleted
+automatically about two months after you last use the app, a gifted plan one week
+after it ends, and the Telegram ID recorded with a promo code when the code is
+deleted (section 4). Retention by a cloud provider you chose is governed by that
+provider's policy.</p>
 
 <h2>11. Your rights</h2>
 <p>Under the GDPR you have the right to access, rectify, erase and port your data,
 and to object to its processing. Because everything lives on your own device and in
 your own iCloud, you exercise most of these rights directly: the files are yours,
 in open formats, and you can read, edit, export or delete them at any time.</p>
-<p>For anything you cannot resolve on the device, write to
-<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>. You also
+<p>To access or delete the account data kept by the relay (section 4), write to
+<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a> and include your
+account code, which the app shows in Settings → Account &amp; subscription: it is how we
+find your records without asking for anything else. For anything else you cannot
+resolve on the device, write to the same address. You also
 have the right to lodge a complaint with your supervisory authority — in Italy, the
 <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 
@@ -207,13 +233,18 @@ have the right to lodge a complaint with your supervisory authority — in Italy
 <p>Settings → Account &amp; subscription → <strong>Delete account</strong> removes your Apple
 identifier, your display name and your trial data from the device and your iCloud
 Keychain. Notes and subjects are deliberately left alone: they are your files, not
-account data. Deleting the app removes everything it stored on the device.</p>
+account data. Deleting the app removes everything it stored on the device. The
+account data kept by the relay is deleted automatically (section 10); to have it
+deleted sooner, write to us as described in section 11.</p>
 <p>Deleting the account does not cancel a subscription — that is done in the Settings
 app under your name → Subscriptions.</p>
 
 <h2>13. International transfers</h2>
-<p>The local engine involves no transfer. The managed engine processes within the
-European Union. If you choose Gemini or Qwen with your own key, your content may be
+<p>The local engine with Whisper transcription involves no transfer. Mistral, used by
+the managed engine and by Voxtral, processes within the European Union; the relay in
+front of it runs on Cloudflare, which may process data outside the EU with the
+safeguards the GDPR requires for transfers (section 4). With Apple Speech, Apple's terms
+apply. If you choose Gemini or Qwen with your own key, your content may be
 processed outside the EU, under the terms of your account with that provider.</p>
 
 <h2>14. Children</h2>
@@ -230,8 +261,8 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 4 · in vigore dal 29 novembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
-Novità di questa versione: il ponte conserva anche il numero di transazione dell'App Store di un abbonamento, per verificarlo presso Apple così che il piano valga su ogni dispositivo (sezione 4).<br>
+<p class="meta">Versione 5 · in vigore dal 9 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+Novità di questa versione: dove va l'audio con ogni trascrittore (sezione 3); per i dati dell'account tenuti dal ponte siamo titolari del trattamento, con basi giuridiche, tempi di conservazione e come chiedere accesso o cancellazione (sezioni 4, 9, 10 e 11); Cloudflare come nostro responsabile, il Bot Telegram, e non diciamo più che il ponte gira nell'UE (sezioni 4 e 13).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
 <div class="card accent">
@@ -241,15 +272,17 @@ Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
     <li>Le tue lezioni e i tuoi appunti restano sul tuo dispositivo, o nel tuo iCloud.</li>
     <li>Con un motore cloud, il contenuto che scegli di elaborare viene inviato a quel provider — solo per quella richiesta.</li>
     <li>Il <strong>motore gestito</strong> passa da un ponte che gestiamo noi, che inoltra la richiesta al provider di IA e tiene il conto del credito mensile incluso nel tuo piano. Non conserva contenuti.</li>
-    <li>Con il motore locale e la trascrizione sul dispositivo non esce assolutamente nulla dal dispositivo.</li>
+    <li>Con il motore locale e la trascrizione Whisper non esce assolutamente nulla dal dispositivo.</li>
   </ul>
 </div>
 
-<h2>1. Chi è il responsabile</h2>
+<h2>1. Chi è il titolare</h2>
 <p>Balèn è sviluppata e pubblicata da <strong>Alessandro Ferdinando Verrengia</strong>,
 sviluppatore individuale con sede in Italia. Per qualunque domanda su questa
 informativa o sui tuoi dati:
-<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.</p>
+<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.
+È il titolare del trattamento dei dati dell'account tenuti dal ponte (sezione 4); per il
+contenuto delle tue lezioni vedi la sezione 9.</p>
 
 <h2>2. Cosa l'app conserva sul tuo dispositivo</h2>
 <table>
@@ -267,8 +300,8 @@ informativa o sui tuoi dati:
 <p><strong>La trascrizione del parlato dipende da quella che scegli</strong> in Impostazioni:</p>
 <ul>
   <li><strong>Whisper</strong> (WhisperKit su iPhone, iPad e Mac, whisper.cpp su Windows e Linux) gira interamente sul tuo dispositivo: l'audio non esce. Su Windows e Linux il suo modello si scarica una volta, la prima volta che serve, dal nostro server o da Hugging Face; il download non porta nessun dato su di te o sulle tue lezioni.</li>
-  <li><strong>Apple Speech</strong> (il predefinito su iPhone, iPad e Mac) usa il riconoscimento vocale di Apple, che può inviare l'audio ai server di Apple, alle condizioni di Apple.</li>
-  <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE). È il predefinito nell'app desktop con un abbonamento (senza, l'app desktop trascrive con Whisper) e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
+  <li><strong>Apple Speech</strong> (iPhone, iPad e Mac) usa il riconoscimento vocale di Apple, che può inviare l'audio ai server di Apple, alle condizioni di Apple.</li>
+  <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE), tramite il nostro ponte con l'elaborazione inclusa o direttamente con la tua chiave Mistral. È il predefinito quando è disponibile l'elaborazione inclusa (nell'app desktop, con un abbonamento; senza, l'app desktop trascrive con Whisper) e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
 </ul>
 <p>Per il resto, ciò che cambia tra i motori è dove vengono generati gli appunti:</p>
 
@@ -280,7 +313,7 @@ informativa o sui tuoi dati:
     <td>—</td>
   </tr>
   <tr>
-    <td><strong>Trascrizione Voxtral</strong> (facoltativa su iPhone, iPad e Mac, predefinita su desktop)</td>
+    <td><strong>Trascrizione Voxtral</strong> (predefinita quando è disponibile l'elaborazione inclusa)</td>
     <td>L'audio della lezione</td>
     <td>Mistral AI, Francia (UE), attraverso il ponte con l'elaborazione inclusa o direttamente con la tua chiave. Secondo le condizioni API di Mistral questi dati non vengono usati per addestrare i modelli.</td>
   </tr>
@@ -336,10 +369,18 @@ necessario a inoltrarli. Non
 vengono scritti su disco e non vengono conservati.</p>
 
 <p><strong>Cosa conserva:</strong> l'identificativo che Apple ci fornisce per il tuo
-account, quanto hai consumato del credito mensile e, se hai un abbonamento, il suo
-numero di transazione dell'App Store. Nient'altro — nessun contenuto, nessun nome di
-lezione, nessun appunto. Questi dati vengono cancellati automaticamente circa due
-mesi dopo l'ultimo utilizzo dell'app.</p>
+account e il codice account che ne deriva, quanto hai consumato del credito mensile e,
+se hai un abbonamento, il suo numero di transazione dell'App Store. Nient'altro —
+nessun contenuto, nessun nome di lezione, nessun appunto. Questi dati vengono
+cancellati automaticamente circa due mesi dopo l'ultimo utilizzo dell'app.</p>
+
+<p><strong>Piani regalati e codici promozionali:</strong> se ricevi un piano in regalo o
+riscatti un codice promozionale, il ponte conserva il piano, la sua scadenza e il codice
+sotto il tuo codice account fino a una settimana dopo la fine del regalo. I codici
+promozionali si possono riscattare con il nostro Bot Telegram: in quel caso il ponte
+registra anche il tuo ID Telegram numerico accanto al codice, per evitare che la stessa
+persona lo riscatti più volte, finché il codice promozionale non viene eliminato. I
+messaggi che scrivi al Bot passano da Telegram, alle condizioni di Telegram.</p>
 
 <p><strong>Perché il numero di transazione:</strong> le app per Windows e Linux non
 possono leggere da sole gli acquisti dell'App Store. Con quel numero il ponte chiede
@@ -347,10 +388,13 @@ ad Apple (App Store Server API) se il tuo abbonamento è ancora attivo, al massi
 volta ogni qualche ora, così il piano è lo stesso su ogni dispositivo. Apple quel
 numero lo ha già; non le mandiamo nient'altro.</p>
 
-<p>Il ponte gira su Cloudflare Workers, in regione UE. Lo usano il motore gestito e
+<p>Il ponte gira su Cloudflare Workers e i suoi dati sono conservati nello storage di
+Cloudflare. Cloudflare agisce come nostro responsabile del trattamento; la sua rete può
+eseguire il ponte e conservare questi dati su server anche fuori dall'Unione Europea,
+con le garanzie previste dal GDPR per i trasferimenti. Lo usano il motore gestito e
 Voxtral con l'elaborazione inclusa e, dopo l'accesso con Apple, l'app per leggere il
 tuo piano, il credito rimasto e il codice account. Con le tue chiavi API, o con il
-motore locale e la trascrizione sul dispositivo, e senza accesso, l'app non lo
+motore locale e la trascrizione Whisper, e senza accesso, l'app non lo
 contatta affatto.</p>
 
 <h2>5. Cosa non riceviamo mai</h2>
@@ -371,9 +415,10 @@ e abbonamento.</p>
 <h2>7. Abbonamenti e pagamenti</h2>
 <p>Plus e Pro sono abbonamenti a rinnovo automatico venduti tramite l'App Store.
 <strong>Apple gestisce l'intera transazione.</strong> Non vediamo mai il tuo metodo di
-pagamento, i dati di fatturazione o il tuo account Apple. L'app chiede soltanto al
-sistema operativo se esiste un abbonamento attivo, e questa verifica avviene sul
-dispositivo.</p>
+pagamento, i dati di fatturazione o il tuo account Apple. Su iPhone, iPad e Mac l'app
+chiede al sistema operativo se esiste un abbonamento attivo, e questa verifica avviene
+sul dispositivo; perché il piano valga anche nelle app per computer, il ponte conserva
+il numero di transazione dell'abbonamento (sezione 4).</p>
 
 <h2>8. iCloud</h2>
 <p>Se usi le funzioni iCloud, i file finiscono nel <em>tuo</em> account iCloud, sotto il
@@ -389,12 +434,20 @@ e volti di docenti e altri studenti. Assicurarti di avere il diritto di trattare
 quel materiale — e che il tuo ateneo lo consenta — è una tua responsabilità. L'app
 ti aiuta dicendoti dove vanno i dati, e offrendoti un motore dove non vanno da
 nessuna parte.</p>
+<p>Diverso è il caso dei <strong>dati dell'account tenuti dal ponte</strong> (sezione 4):
+siamo noi a decidere perché e come trattarli, quindi <strong>ne siamo titolari</strong>.
+Basi giuridiche: l'esecuzione del contratto con te, per fornirti il servizio e contare
+il credito (art. 6, par. 1, lett. b GDPR), e il nostro legittimo interesse a prevenire
+abusi della prova gratuita, del credito e dei codici promozionali (art. 6, par. 1,
+lett. f GDPR). Cloudflare li tratta per nostro conto.</p>
 
 <h2>10. Conservazione</h2>
 <p>I dati restano sul tuo dispositivo finché non li elimini: i singoli appunti, le
-materie, o l'intera app. Noi non conserviamo nulla, quindi non c'è nulla da
-cancellare presso di noi. La conservazione da parte di un provider cloud che hai
-scelto è regolata dalla policy di quel provider.</p>
+materie, o l'intera app. Il ponte non conserva contenuti; i dati dell'account che
+tiene si cancellano da soli circa due mesi dopo l'ultimo utilizzo dell'app, un piano
+regalato una settimana dopo la sua fine, e l'ID Telegram registrato con un codice
+promozionale quando il codice viene eliminato (sezione 4). La conservazione da parte
+di un provider cloud che hai scelto è regolata dalla policy di quel provider.</p>
 
 <h2>11. I tuoi diritti</h2>
 <p>Il GDPR ti riconosce il diritto di accesso, rettifica, cancellazione e
@@ -402,8 +455,11 @@ portabilità, e il diritto di opporti al trattamento. Poiché tutto risiede sul 
 dispositivo e nel tuo iCloud, eserciti gran parte di questi diritti direttamente: i
 file sono tuoi, in formati aperti, e puoi leggerli, modificarli, esportarli o
 eliminarli quando vuoi.</p>
-<p>Per ciò che non puoi risolvere sul dispositivo, scrivi a
-<a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>. Hai inoltre
+<p>Per accedere ai dati dell'account tenuti dal ponte (sezione 4) o farli cancellare,
+scrivi a <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>
+indicando il tuo codice account, che l'app mostra in Impostazioni → Account e
+abbonamento: è ciò che ci permette di trovare i tuoi dati senza chiederti altro. Per
+tutto il resto che non puoi risolvere sul dispositivo, scrivi allo stesso indirizzo. Hai inoltre
 diritto di proporre reclamo all'autorità di controllo: in Italia il
 <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 
@@ -412,13 +468,17 @@ diritto di proporre reclamo all'autorità di controllo: in Italia il
 l'identificativo Apple, il nome e i dati della prova dal dispositivo e dal tuo
 portachiavi iCloud. Appunti e materie restano volutamente al loro posto: sono file
 tuoi, non dati di account. Disinstallando l'app viene rimosso tutto ciò che aveva
-salvato sul dispositivo.</p>
+salvato sul dispositivo. I dati dell'account tenuti dal ponte si cancellano da soli
+(sezione 10); per farli cancellare prima, scrivici come indicato nella sezione 11.</p>
 <p>La cancellazione dell'account non disdice l'abbonamento: quello si gestisce
 nell'app Impostazioni, sotto il tuo nome → Abbonamenti.</p>
 
 <h2>13. Trasferimenti extra-UE</h2>
-<p>Il motore locale non comporta alcun trasferimento. Il motore gestito elabora
-all'interno dell'Unione Europea. Se scegli Gemini o Qwen con la tua chiave, i tuoi
+<p>Il motore locale con la trascrizione Whisper non comporta alcun trasferimento.
+Mistral, usato dal motore gestito e da Voxtral, elabora all'interno dell'Unione
+Europea; il ponte che lo precede gira su Cloudflare, che può trattare dati fuori
+dall'UE con le garanzie previste dal GDPR per i trasferimenti (sezione 4). Con Apple
+Speech valgono le condizioni di Apple. Se scegli Gemini o Qwen con la tua chiave, i tuoi
 contenuti possono essere elaborati fuori dall'UE, secondo le condizioni del tuo
 account presso quel provider.</p>
 
