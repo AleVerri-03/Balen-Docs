@@ -26,8 +26,8 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 5 · effective 9 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
-Changed in this version: where the audio goes with each transcriber (section 3); for the account data kept by the relay we are the data controller, with the legal bases, the retention period and how to ask for access or deletion (sections 4, 9, 10 and 11); Cloudflare as our processor, the Telegram bot, and no more claim that the relay runs in the EU (sections 4 and 13).<br>
+<p class="meta">Version 6 · effective 11 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+Changed in this version: processing on our server, in the Plus and Pro plans (on by default, switchable in Settings) — what is uploaded, how long it stays and where (sections 4, 5, 10 and 13).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
 <div class="card accent">
@@ -37,6 +37,7 @@ Italian version below — <a href="#it">vai alla versione italiana</a>. In case 
     <li>Your lectures and notes stay on your device, or in your own iCloud.</li>
     <li>With a cloud engine, the content you choose to process is sent to that provider — and only for that request.</li>
     <li>The <strong>managed engine</strong> passes through a relay we operate, which forwards your request to the AI provider and counts your monthly allowance. It keeps no content.</li>
+    <li>If you choose <strong>processing on the server</strong>, the lecture is uploaded to our server, stored in the EU, deleted as soon as the notes are ready; the notes wait there at most 7 days for your devices.</li>
     <li>With the local engine and Whisper transcription, nothing leaves your device at all.</li>
   </ul>
 </div>
@@ -98,7 +99,7 @@ content of your lectures, see section 9.</p>
   </tr>
   <tr>
     <td><strong>Course library</strong> (optional, per subject)</td>
-    <td>Part of the text of the course PDFs you add, to write the subject context; and the images of the pages with little text (code or tables pasted as pictures, scans), one page at a time, to read their text (OCR). The search index is made on your device, with a local model (Google's EmbeddingGemma, downloaded once): for the index, the text does not leave your device</td>
+    <td>Part of the text of the course PDFs you add, to write the subject context; and the images of the pages with little text (code or tables pasted as pictures, scans), one page at a time, to read their text (OCR). The search index is made on your device, with a local model (Google's EmbeddingGemma, downloaded once): for the index, the text does not leave your device (except with processing on the server: see section 4)</td>
     <td>Mistral AI, France (EU), through the relay with the included processing or directly with your own key. On a Mac you can have those pages read by a local model in LM Studio instead: then the images stay on your device. The PDF files are never sent whole. What stays is the extracted text with its page number, in your iCloud.</td>
   </tr>
 </table>
@@ -166,8 +167,38 @@ Apple, by the app to read your plan, the allowance left and your account code. W
 your own API keys, or with the local engine and Whisper transcription, and without
 signing in, the app does not contact it at all.</p>
 
+<h3>Processing on the server (Plus and Pro, on by default)</h3>
+<p>If a lecture is processed on the server instead of on your device (it is the default in the Plus and Pro plans, and you can switch to on-device processing in Settings), the app
+uploads to the relay its files (the video, together with a reduced copy of its audio —
+AAC mono at a low bitrate, extracted on your device and sent first so the transcription can
+start during the upload — or the audio and slides), the processing
+settings, the subject context and, if there is one, the subject's library. They are
+stored in Cloudflare R2 with EU jurisdiction, under a fingerprint of your account
+identifier, and processed in a container on Cloudflare's infrastructure: the lecture is
+prepared (audio, slide images, PDF), transcribed by Mistral (Voxtral) and turned into
+notes by the engine you chose — Mistral through the relay, or Gemini or Qwen with your
+own key. If the subject has a library, the text of its passages is also sent to Mistral's
+embedding model (through the relay, or with your Mistral key) to build the search index:
+with processing on the server that index is not made on your device. Your own key travels only with the job: it stays in the server's memory while
+the job runs and is never written to storage.</p>
+<p><strong>How long:</strong> the lecture files are deleted as soon as the processing
+succeeds; if it fails they are kept at most 24 hours so you can retry, and an upload
+that is never completed is deleted after 24 hours. The notes produced stay on the server
+at most 7 days, until your devices download them. The relay also keeps, with the job,
+its state, the lecture and subject names, the settings and the time it took, for the
+same periods, together with the technical log of the processing (steps, timings and any
+errors), which is deleted with the job, so after at most 7 days.</p>
+<p><strong>Notifications:</strong> when end-of-processing notifications are available, the
+app registers with the relay the identifier Apple assigns to your device for push
+notifications, with your device's language and whether it is a development build. The relay
+keeps it for at most your last 10 devices, only to tell you that a job has finished, and
+deletes it when Apple reports it as no longer valid (for example, after the app is removed).
+The notification is delivered through Apple's push service.</p>
+<p>The estimated cost of the server time is deducted from your monthly allowance.</p>
+
 <h2>5. What we never receive</h2>
-<p>Apart from what the relay handles, described above, we do not collect: your
+<p>Apart from what the relay handles, described above (including, for processing on the
+server, the files and notes of that lecture for the times given there), we do not collect: your
 notes, your API keys, your name, your email, your location, your device
 identifiers, your usage statistics, or crash reports. There is no analytics and no
 advertising SDK in the app.</p>
@@ -210,7 +241,9 @@ our behalf.</p>
 
 <h2>10. Retention</h2>
 <p>Data stays on your device until you delete it: individual notes, subjects, or the
-whole app. The relay keeps no content; the account data it keeps is deleted
+whole app. The relay keeps no content, except the files and notes of processing on the
+server, for the times given in section 4, and the notification identifier of your devices
+until Apple reports it as no longer valid; the account data it keeps is deleted
 automatically about two months after you last use the app, a gifted plan one week
 after it ends, and the Telegram ID recorded with a promo code when the code is
 deleted (section 4). Retention by a cloud provider you chose is governed by that
@@ -243,7 +276,9 @@ app under your name → Subscriptions.</p>
 <p>The local engine with Whisper transcription involves no transfer. Mistral, used by
 the managed engine and by Voxtral, processes within the European Union; the relay in
 front of it runs on Cloudflare, which may process data outside the EU with the
-safeguards the GDPR requires for transfers (section 4). With Apple Speech, Apple's terms
+safeguards the GDPR requires for transfers (section 4). With processing on the server,
+the lecture files and notes are stored in the EU; the processing runs on Cloudflare's
+infrastructure, with the same safeguards. With Apple Speech, Apple's terms
 apply. If you choose Gemini or Qwen with your own key, your content may be
 processed outside the EU, under the terms of your account with that provider.</p>
 
@@ -261,8 +296,8 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 5 · in vigore dal 9 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
-Novità di questa versione: dove va l'audio con ogni trascrittore (sezione 3); per i dati dell'account tenuti dal ponte siamo titolari del trattamento, con basi giuridiche, tempi di conservazione e come chiedere accesso o cancellazione (sezioni 4, 9, 10 e 11); Cloudflare come nostro responsabile, il Bot Telegram, e non diciamo più che il ponte gira nell'UE (sezioni 4 e 13).<br>
+<p class="meta">Versione 6 · in vigore dall'11 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+Novità di questa versione: l'elaborazione sul nostro server, nei piani Plus e Pro (attiva di base, modificabile dalle Impostazioni) — cosa viene caricato, quanto resta e dove (sezioni 4, 5, 10 e 13).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
 <div class="card accent">
@@ -272,6 +307,7 @@ Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
     <li>Le tue lezioni e i tuoi appunti restano sul tuo dispositivo, o nel tuo iCloud.</li>
     <li>Con un motore cloud, il contenuto che scegli di elaborare viene inviato a quel provider — solo per quella richiesta.</li>
     <li>Il <strong>motore gestito</strong> passa da un ponte che gestiamo noi, che inoltra la richiesta al provider di IA e tiene il conto del credito mensile incluso nel tuo piano. Non conserva contenuti.</li>
+    <li>Se scegli l'<strong>elaborazione sul server</strong>, la lezione viene caricata sul nostro server, archiviata nell'UE e cancellata appena gli appunti sono pronti; gli appunti aspettano lì i tuoi dispositivi al massimo 7 giorni.</li>
     <li>Con il motore locale e la trascrizione Whisper non esce assolutamente nulla dal dispositivo.</li>
   </ul>
 </div>
@@ -334,7 +370,7 @@ contenuto delle tue lezioni vedi la sezione 9.</p>
   </tr>
   <tr>
     <td><strong>Biblioteca del corso</strong> (facoltativa, per materia)</td>
-    <td>Una parte del testo dei PDF del corso che aggiungi, per scrivere il contesto della materia; e le immagini delle pagine con poco testo (codice o tabelle incollati come immagine, scansioni), una pagina alla volta, per leggerne il testo (OCR). L'indice per la ricerca si fa sul tuo dispositivo, con un modello locale (EmbeddingGemma di Google, scaricato una volta): per l'indice il testo non esce dal dispositivo</td>
+    <td>Una parte del testo dei PDF del corso che aggiungi, per scrivere il contesto della materia; e le immagini delle pagine con poco testo (codice o tabelle incollati come immagine, scansioni), una pagina alla volta, per leggerne il testo (OCR). L'indice per la ricerca si fa sul tuo dispositivo, con un modello locale (EmbeddingGemma di Google, scaricato una volta): per l'indice il testo non esce dal dispositivo (tranne con l'elaborazione sul server: vedi la sezione 4)</td>
     <td>Mistral AI, Francia (UE), tramite il ponte con l'elaborazione inclusa o direttamente con la tua chiave. Su Mac puoi far leggere quelle pagine da un modello locale in LM Studio: allora le immagini restano sul tuo dispositivo. I file PDF non vengono mai inviati per intero. Resta il testo estratto con il numero di pagina, nel tuo iCloud.</td>
   </tr>
 </table>
@@ -397,8 +433,40 @@ tuo piano, il credito rimasto e il codice account. Con le tue chiavi API, o con 
 motore locale e la trascrizione Whisper, e senza accesso, l'app non lo
 contatta affatto.</p>
 
+<h3>Elaborazione sul server (Plus e Pro, attiva di base)</h3>
+<p>Se una lezione viene elaborata sul server invece che sul dispositivo (è la scelta di base nei piani Plus e Pro, e dalle Impostazioni puoi passare all'elaborazione sul dispositivo), l'app
+carica sul ponte i suoi file (il video, insieme a una copia ridotta del suo audio —
+AAC mono a bassa qualità, estratta sul dispositivo e inviata per prima così la trascrizione
+parte durante il caricamento — oppure l'audio e le slide), le impostazioni
+dell'elaborazione, il contesto della materia e, se c'è, la biblioteca della materia.
+Sono archiviati in Cloudflare R2 con giurisdizione UE, sotto un'impronta del tuo
+identificativo, ed elaborati in un container sull'infrastruttura di Cloudflare: la
+lezione viene preparata (audio, immagini delle slide, PDF), trascritta da Mistral
+(Voxtral) e trasformata in appunti dal motore che hai scelto — Mistral tramite il ponte,
+oppure Gemini o Qwen con la tua chiave. Se la materia ha una biblioteca, il testo dei suoi
+brani viene inviato anche al modello di vettori di Mistral (tramite il ponte, o con la tua
+chiave Mistral) per costruire l'indice di ricerca: con l'elaborazione sul server quell'indice
+non si fa sul tuo dispositivo. Una tua chiave viaggia solo con il lavoro: resta
+nella memoria del server mentre il lavoro gira e non viene mai scritta su disco.</p>
+<p><strong>Per quanto tempo:</strong> i file della lezione vengono cancellati appena
+l'elaborazione riesce; se non riesce restano al massimo 24 ore per poterla riprovare, e
+un caricamento mai completato si cancella dopo 24 ore. Gli appunti prodotti restano sul
+server al massimo 7 giorni, finché i tuoi dispositivi non li scaricano. Con il lavoro il
+ponte tiene anche il suo stato, i nomi della lezione e della materia, le impostazioni e
+il tempo impiegato, per gli stessi tempi, insieme al registro tecnico dell'elaborazione
+(fasi, tempi ed eventuali errori), che si cancella con il lavoro, quindi al massimo dopo 7
+giorni.</p>
+<p><strong>Notifiche:</strong> quando sono disponibili le notifiche di fine elaborazione,
+l'app registra sul ponte l'identificativo che Apple assegna al tuo dispositivo per le
+notifiche push, con la lingua del dispositivo e se è una build di sviluppo. Il ponte lo
+tiene al massimo per gli ultimi 10 dispositivi, solo per avvisarti che un lavoro è finito,
+e lo cancella quando Apple lo segnala come non più valido (per esempio dopo che l'app è
+stata tolta). La notifica arriva tramite il servizio push di Apple.</p>
+<p>Il costo stimato del server si scala dal credito mensile.</p>
+
 <h2>5. Cosa non riceviamo mai</h2>
-<p>A parte quanto gestisce il ponte, descritto sopra, non raccogliamo: i tuoi
+<p>A parte quanto gestisce il ponte, descritto sopra (compresi, con l'elaborazione sul
+server, i file e gli appunti di quella lezione per i tempi indicati lì), non raccogliamo: i tuoi
 appunti, le tue chiavi API, il tuo nome, la tua email, la tua posizione, gli
 identificativi del dispositivo, statistiche d'uso o segnalazioni di crash.
 Nell'app non c'è nessun analytics e nessun SDK pubblicitario.</p>
@@ -443,7 +511,10 @@ lett. f GDPR). Cloudflare li tratta per nostro conto.</p>
 
 <h2>10. Conservazione</h2>
 <p>I dati restano sul tuo dispositivo finché non li elimini: i singoli appunti, le
-materie, o l'intera app. Il ponte non conserva contenuti; i dati dell'account che
+materie, o l'intera app. Il ponte non conserva contenuti, salvo i file e gli appunti
+dell'elaborazione sul server per i tempi della sezione 4 e l'identificativo per le
+notifiche dei tuoi dispositivi finché Apple non lo segnala come non più valido; i dati
+dell'account che
 tiene si cancellano da soli circa due mesi dopo l'ultimo utilizzo dell'app, un piano
 regalato una settimana dopo la sua fine, e l'ID Telegram registrato con un codice
 promozionale quando il codice viene eliminato (sezione 4). La conservazione da parte
@@ -477,7 +548,9 @@ nell'app Impostazioni, sotto il tuo nome → Abbonamenti.</p>
 <p>Il motore locale con la trascrizione Whisper non comporta alcun trasferimento.
 Mistral, usato dal motore gestito e da Voxtral, elabora all'interno dell'Unione
 Europea; il ponte che lo precede gira su Cloudflare, che può trattare dati fuori
-dall'UE con le garanzie previste dal GDPR per i trasferimenti (sezione 4). Con Apple
+dall'UE con le garanzie previste dal GDPR per i trasferimenti (sezione 4). Con
+l'elaborazione sul server i file delle lezioni e gli appunti sono archiviati nell'UE;
+l'elaborazione avviene sull'infrastruttura di Cloudflare, con le stesse garanzie. Con Apple
 Speech valgono le condizioni di Apple. Se scegli Gemini o Qwen con la tua chiave, i tuoi
 contenuti possono essere elaborati fuori dall'UE, secondo le condizioni del tuo
 account presso quel provider.</p>
