@@ -26,8 +26,8 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 6 · effective 11 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
-Changed in this version: processing on our server, in the Plus and Pro plans (on by default, switchable in Settings) — what is uploaded, how long it stays and where (sections 4, 5, 10 and 13).<br>
+<p class="meta">Version 7 · effective 22 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+Changed in this version: accounts (sign-in with Apple, Google, an email code or a passkey), how long account data is kept and how to delete it, subscriptions tied to the account, and on-device transcription with server processing (sections 4, 5, 6, 7, 10 and 12).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
 <div class="card accent">
@@ -141,9 +141,7 @@ written to disk and not kept.</p>
 
 <p><strong>What it stores:</strong> the identifier Apple gives us for your account and
 the account code derived from it, how much of your monthly allowance you have used
-and, if you have a subscription, its App Store transaction number. Nothing else — no
-content, no lecture names, no notes. These records are deleted automatically about
-two months after you last use the app.</p>
+and, if you have a subscription, its App Store transaction number. Nothing else — no content, no lecture names, no notes (what an account adds is in section 6). Without an account, these records are deleted automatically about two months after you last use the app; with an account, the times in section 10 apply.</p>
 
 <p><strong>Gifted plans and promo codes:</strong> if you receive a gifted plan or redeem a
 promo code, the relay keeps the plan, its end date and the code under your account
@@ -179,7 +177,7 @@ prepared (audio, slide images, PDF), transcribed by Mistral (Voxtral) and turned
 notes by the engine you chose — Mistral through the relay, or Gemini or Qwen with your
 own key. If the subject has a library, the text of its passages is also sent to Mistral's
 embedding model (through the relay, or with your Mistral key) to build the search index:
-with processing on the server that index is not made on your device. Your own key travels only with the job: it stays in the server's memory while
+with processing on the server that index is not made on your device. If you choose transcription on your device (Whisper or Apple Speech), the lecture is transcribed there and the server receives the transcribed text, the video without its audio track (or the slides) and the other lecture files: the audio is not sent to the server or to Mistral (Voxtral); with Apple Speech the audio may be sent to Apple's servers, under Apple's terms. Your own key travels only with the job: it stays in the server's memory while
 the job runs and is never written to storage.</p>
 <p><strong>How long:</strong> the lecture files are deleted as soon as the processing
 succeeds; if it fails they are kept at most 24 hours so you can retry, together with
@@ -201,17 +199,30 @@ The notification is delivered through Apple's push service.</p>
 <h2>5. What we never receive</h2>
 <p>Apart from what the relay handles, described above (including, for processing on the
 server, the files and notes of that lecture for the times given there), we do not collect: your
-notes, your API keys, your name, your email, your location, your device
-identifiers, your usage statistics, or crash reports. There is no analytics and no
+notes, your API keys, your name, your location, your device
+identifiers, your usage statistics, or crash reports, apart from the account data described in section 6 if you create an account. There is no analytics and no
 advertising SDK in the app.</p>
 
-<h2>6. Sign in with Apple</h2>
-<p>Signing in is optional and serves one purpose: anchoring the 3-day free trial so
-it cannot be restarted indefinitely. The app stores the opaque identifier Apple
-provides, plus the display name if you share it. Apple never gives us your real
-email address unless you choose to share it, and we do not ask for it.</p>
-<p>You can sign out or delete this data at any time from Settings → Account &amp;
-subscription.</p>
+<h2>6. Accounts and sign-in</h2>
+<p>You can use the app without an account. If you sign in — with Apple, with Google, with a
+code sent to your email address or with a passkey — an account is created on the relay the
+first time. Signing in anchors the free trial (one per account, so it cannot be restarted
+indefinitely), ties your subscription to your account and lets you use the same plan on
+several devices.</p>
+<p><strong>What we keep:</strong> the Apple and Google identifiers, your email address (if you
+use it), the sign-in methods linked to the account, the plan and your usage; for a passkey only
+the public key and a counter, never biometric data; for Sign in with Apple, the display name if
+you share it. Apple does not give us your real email address unless you choose to share it.
+With Google we only request identifier, email and basic profile; Google or your email provider
+only see that you are signing in to Balèn. Email codes are sent from no-reply@balenapp.com with
+Cloudflare's email service, and we keep only a fingerprint of the code, which is valid for 10
+minutes. The account data is stored in a database in the European Union (Cloudflare).</p>
+<p><strong>Several methods, one account:</strong> you can link more sign-in methods to the same
+account in Settings and unlink them (at least one always remains). We never merge two accounts
+because they share an email address: two accounts are merged only if you link them yourself and
+one of them is empty (no subscription, gift or server jobs).</p>
+<p>You can sign out or delete the account at any time from Settings → Account &amp;
+subscription (sections 10 and 12).</p>
 
 <h2>7. Subscriptions and payments</h2>
 <p>Plus and Pro are auto-renewable subscriptions sold through the App Store.
@@ -220,11 +231,14 @@ billing address or your Apple Account. On iPhone, iPad and Mac the app asks the
 operating system whether an active subscription exists, and that check happens on the
 device; so that your plan also works on the computer apps, the relay keeps the
 subscription's transaction number (section 4).</p>
+<p>An App Store subscription belongs to one account only. You can move it to another account of yours with confirmation, at most once every 30 days. If you sign out of an account, the app shows the free plan: the subscription appears in the account that bought it. If you have never signed in to an account, your App Store subscription keeps working as before.</p>
+<p><strong>Web subscription (Windows and Linux apps).</strong> In the computer apps you can also subscribe on the web. Polar acts as the seller (merchant of record): payment, invoice, VAT and refunds go through Polar, under its own terms and privacy policy, and cancellation is managed in Polar's portal, to which the app links. The relay keeps only the link between the Polar subscription and your account, its plan and its status. If you have both an App Store and a web subscription, the better plan applies, but you pay for both and cancel them separately.</p>
 
 <h2>8. iCloud</h2>
 <p>If you use the iCloud features, files go to <em>your</em> iCloud account, under your
 Apple ID. We have no access to it. Its handling is covered by
 <a href="https://www.apple.com/legal/privacy/" rel="noopener">Apple's privacy policy</a>.</p>
+<p><strong>Cloud folders (Windows and Linux).</strong> In the computer apps you can choose as your archive a folder synced by Google Drive, OneDrive or Dropbox, if the service's program is installed on the computer. Your notes and the archive's files then end up in the service you chose, which is the provider of that copy and handles it under its own terms and privacy policy. We receive nothing through those folders. The app also keeps a copy on the computer, kept in step with the folder. On Apple devices iCloud remains the choice.</p>
 
 <h2>9. Legal roles under the GDPR</h2>
 <p>When you process a lecture, <strong>you are the data controller</strong>: you decide what
@@ -245,8 +259,7 @@ our behalf.</p>
 <p>Data stays on your device until you delete it: individual notes, subjects, or the
 whole app. The relay keeps no content, except the files and notes of processing on the
 server, for the times given in section 4, and the notification identifier of your devices
-until Apple reports it as no longer valid; the account data it keeps is deleted
-automatically about two months after you last use the app, a gifted plan one week
+until Apple reports it as no longer valid; the account data it keeps is deleted when you delete the account or automatically after 2 years without use (with an email warning 30 days before, if we have a usable address, and without a warning if we have none; never while a subscription or gift is active) and, without an account, about two months after you last use the app (with an account, some service data, such as the date of your last use and the App Store subscription transaction number, is deleted that soon too and recreated at your next use); a gifted plan one week after it ends, a gifted plan one week
 after it ends, and the Telegram ID recorded with a promo code when the code is
 deleted (section 4). Retention by a cloud provider you chose is governed by that
 provider's policy.</p>
@@ -265,14 +278,20 @@ have the right to lodge a complaint with your supervisory authority — in Italy
 <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 
 <h2>12. Deleting your data</h2>
-<p>Settings → Account &amp; subscription → <strong>Delete account</strong> removes your Apple
-identifier, your display name and your trial data from the device and your iCloud
-Keychain. Notes and subjects are deliberately left alone: they are your files, not
-account data. Deleting the app removes everything it stored on the device. The
-account data kept by the relay is deleted automatically (section 10); to have it
-deleted sooner, write to us as described in section 11.</p>
-<p>Deleting the account does not cancel a subscription — that is done in the Settings
-app under your name → Subscriptions.</p>
+<p>Settings → Account &amp; subscription → <strong>Delete account</strong> removes the account
+from the relay — sign-in methods, account data, email address and any files still on the
+server — and, for Sign in with Apple, revokes access with Apple; it also removes your identifier,
+display name and trial data from the device and your iCloud Keychain. Notes and subjects are
+deliberately left alone: they are your files, not account data. Deleting the app removes
+everything it stored on the device.</p>
+<p>Only the following remain on the relay, for a limited time: usage counters, which expire on
+their own within about two months; the list of promo codes already redeemed; and a
+non-reversible fingerprint of the deleted account and of the identity used for the free trial,
+for one year, so that deleting and signing in again does not give a new trial. Data kept
+without an account is deleted automatically (section 10); to have anything deleted sooner,
+write to us as described in section 11.</p>
+<p>Deleting the account does not cancel a subscription — the Apple one is cancelled in the
+Settings app under your name → Subscriptions, the web one in Polar's portal.</p>
 
 <h2>13. International transfers</h2>
 <p>The local engine with Whisper transcription involves no transfer. Mistral, used by
@@ -298,8 +317,8 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 6 · in vigore dall'11 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
-Novità di questa versione: l'elaborazione sul nostro server, nei piani Plus e Pro (attiva di base, modificabile dalle Impostazioni) — cosa viene caricato, quanto resta e dove (sezioni 4, 5, 10 e 13).<br>
+<p class="meta">Versione 7 · in vigore dal 22 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+Novità di questa versione: gli account (accesso con Apple, Google, un codice via email o una passkey), per quanto tempo si conservano i dati dell'account e come cancellarli, gli abbonamenti legati all'account e la trascrizione sul dispositivo con l'elaborazione sul server (sezioni 4, 5, 6, 7, 10 e 12).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
 <div class="card accent">
@@ -408,9 +427,7 @@ vengono scritti su disco e non vengono conservati.</p>
 
 <p><strong>Cosa conserva:</strong> l'identificativo che Apple ci fornisce per il tuo
 account e il codice account che ne deriva, quanto hai consumato del credito mensile e,
-se hai un abbonamento, il suo numero di transazione dell'App Store. Nient'altro —
-nessun contenuto, nessun nome di lezione, nessun appunto. Questi dati vengono
-cancellati automaticamente circa due mesi dopo l'ultimo utilizzo dell'app.</p>
+se hai un abbonamento, il suo numero di transazione dell'App Store. Nient'altro — nessun contenuto, nessun nome di lezione, nessun appunto (ciò che aggiunge un account è nella sezione 6). Senza un account questi dati vengono cancellati automaticamente circa due mesi dopo l'ultimo utilizzo dell'app; con un account valgono i tempi della sezione 10.</p>
 
 <p><strong>Piani regalati e codici promozionali:</strong> se ricevi un piano in regalo o
 riscatti un codice promozionale, il ponte conserva il piano, la sua scadenza e il codice
@@ -448,7 +465,7 @@ lezione viene preparata (audio, immagini delle slide, PDF), trascritta da Mistra
 oppure Gemini o Qwen con la tua chiave. Se la materia ha una biblioteca, il testo dei suoi
 brani viene inviato anche al modello di vettori di Mistral (tramite il ponte, o con la tua
 chiave Mistral) per costruire l'indice di ricerca: con l'elaborazione sul server quell'indice
-non si fa sul tuo dispositivo. Una tua chiave viaggia solo con il lavoro: resta
+non si fa sul tuo dispositivo. Se scegli la trascrizione sul dispositivo (Whisper o Apple Speech), la lezione viene trascritta lì e al server arrivano il testo trascritto, il video senza la traccia audio (oppure le slide) e gli altri file della lezione: l'audio non viene inviato né al server né a Mistral (Voxtral); con Apple Speech l'audio può essere inviato ai server di Apple, secondo i termini di Apple. Una tua chiave viaggia solo con il lavoro: resta
 nella memoria del server mentre il lavoro gira e non viene mai scritta su disco.</p>
 <p><strong>Per quanto tempo:</strong> i file della lezione vengono cancellati appena
 l'elaborazione riesce; se non riesce restano al massimo 24 ore per poterla riprovare,
@@ -470,18 +487,30 @@ stata tolta). La notifica arriva tramite il servizio push di Apple.</p>
 <h2>5. Cosa non riceviamo mai</h2>
 <p>A parte quanto gestisce il ponte, descritto sopra (compresi, con l'elaborazione sul
 server, i file e gli appunti di quella lezione per i tempi indicati lì), non raccogliamo: i tuoi
-appunti, le tue chiavi API, il tuo nome, la tua email, la tua posizione, gli
-identificativi del dispositivo, statistiche d'uso o segnalazioni di crash.
-Nell'app non c'è nessun analytics e nessun SDK pubblicitario.</p>
+appunti, le tue chiavi API, il tuo nome, la tua posizione, gli
+identificativi del dispositivo, statistiche d'uso o segnalazioni di crash, a parte i dati dell'account descritti nella sezione 6 se ne crei uno. Nell'app non c'è nessun analytics e nessun SDK pubblicitario.</p>
 
-<h2>6. Sign in with Apple</h2>
-<p>L'accesso è facoltativo e ha un solo scopo: ancorare la prova gratuita di 3 giorni
-perché non possa essere riavviata all'infinito. L'app conserva l'identificativo
-opaco fornito da Apple e il nome, se scegli di condividerlo. Apple non ci comunica
-mai il tuo indirizzo email reale a meno che tu non scelga di condividerlo, e noi non
-lo chiediamo.</p>
-<p>Puoi disconnetterti o eliminare questi dati quando vuoi da Impostazioni → Account
-e abbonamento.</p>
+<h2>6. Account e accesso</h2>
+<p>Puoi usare l'app senza un account. Se accedi — con Apple, con Google, con un codice inviato
+al tuo indirizzo email o con una passkey — la prima volta viene creato un account sul ponte.
+L'accesso ancora la prova gratuita (una per account, perché non possa essere riavviata
+all'infinito), lega l'abbonamento al tuo account e ti permette di usare lo stesso piano su più
+dispositivi.</p>
+<p><strong>Cosa conserviamo:</strong> gli identificativi di Apple e di Google, il tuo indirizzo
+email (se lo usi), i metodi di accesso collegati all'account, il piano e il consumo; per una
+passkey solo la chiave pubblica e un contatore, mai dati biometrici; per Sign in with Apple, il
+nome se scegli di condividerlo. Apple non ci comunica il tuo indirizzo email reale a meno che tu
+non scelga di condividerlo. Con Google chiediamo solo identificativo, email e profilo base;
+Google o il fornitore del tuo indirizzo vedono solo che accedi a Balèn. I codici via email
+partono da no-reply@balenapp.com con il servizio di posta di Cloudflare, e del codice
+conserviamo solo un'impronta, valida 10 minuti. I dati dell'account stanno in un database
+nell'Unione Europea (Cloudflare).</p>
+<p><strong>Più metodi, un solo account:</strong> puoi collegare altri metodi di accesso allo
+stesso account dalle Impostazioni e scollegarli (ne resta sempre almeno uno). Non uniamo mai due
+account perché hanno lo stesso indirizzo email: due account si uniscono solo se li colleghi tu e
+uno dei due è vuoto (senza abbonamento, regalo né lavori sul server).</p>
+<p>Puoi disconnetterti o cancellare l'account quando vuoi da Impostazioni → Account e
+abbonamento (sezioni 10 e 12).</p>
 
 <h2>7. Abbonamenti e pagamenti</h2>
 <p>Plus e Pro sono abbonamenti a rinnovo automatico venduti tramite l'App Store.
@@ -490,11 +519,14 @@ pagamento, i dati di fatturazione o il tuo account Apple. Su iPhone, iPad e Mac 
 chiede al sistema operativo se esiste un abbonamento attivo, e questa verifica avviene
 sul dispositivo; perché il piano valga anche nelle app per computer, il ponte conserva
 il numero di transazione dell'abbonamento (sezione 4).</p>
+<p>L'abbonamento App Store appartiene a un solo account. Puoi spostarlo su un altro tuo account con conferma, al più una volta ogni 30 giorni. Se esci da un account, l'app mostra il piano gratuito: l'abbonamento compare nell'account che l'ha acquistato. Se non sei mai entrato in un account, il tuo abbonamento App Store continua a valere come prima.</p>
+<p><strong>Abbonamento web (app Windows e Linux).</strong> Nelle app per computer puoi abbonarti anche sul web. Polar agisce da venditore (merchant of record): pagamento, fattura, IVA e rimborsi passano da Polar, con i suoi termini e la sua informativa, e la disdetta si gestisce dal suo portale, a cui l'app rimanda. Il ponte conserva solo il legame fra l'abbonamento Polar e il tuo account, il suo piano e il suo stato. Se hai insieme un abbonamento App Store e uno web, vale il piano migliore, ma paghi entrambi e li disdici separatamente.</p>
 
 <h2>8. iCloud</h2>
 <p>Se usi le funzioni iCloud, i file finiscono nel <em>tuo</em> account iCloud, sotto il
 tuo Apple ID. Noi non vi abbiamo accesso. Il trattamento è regolato
 dall'<a href="https://www.apple.com/it/legal/privacy/" rel="noopener">informativa privacy di Apple</a>.</p>
+<p><strong>Cartelle cloud (Windows e Linux).</strong> Nelle app per computer puoi scegliere come archivio una cartella sincronizzata da Google Drive, OneDrive o Dropbox, se il programma del servizio è installato sul computer. Gli appunti e i file dell'archivio finiscono allora nel servizio che hai scelto, che è il fornitore di quella copia e la tratta secondo i propri termini e la propria informativa privacy. Noi non riceviamo nulla attraverso quelle cartelle. L'app tiene anche una copia sul computer, in pari con la cartella. Sui dispositivi Apple resta iCloud.
 
 <h2>9. Ruoli ai sensi del GDPR</h2>
 <p>Quando elabori una lezione, <strong>il titolare del trattamento sei tu</strong>: decidi quale
@@ -516,10 +548,7 @@ lett. f GDPR). Cloudflare li tratta per nostro conto.</p>
 <p>I dati restano sul tuo dispositivo finché non li elimini: i singoli appunti, le
 materie, o l'intera app. Il ponte non conserva contenuti, salvo i file e gli appunti
 dell'elaborazione sul server per i tempi della sezione 4 e l'identificativo per le
-notifiche dei tuoi dispositivi finché Apple non lo segnala come non più valido; i dati
-dell'account che
-tiene si cancellano da soli circa due mesi dopo l'ultimo utilizzo dell'app, un piano
-regalato una settimana dopo la sua fine, e l'ID Telegram registrato con un codice
+notifiche dei tuoi dispositivi finché Apple non lo segnala come non più valido; i dati dell'account che tiene si cancellano quando elimini l'account o da soli dopo 2 anni senza usi (con un avviso per email 30 giorni prima, se abbiamo un indirizzo utilizzabile, e senza avviso se non ne abbiamo; mai finché c'è un abbonamento o un regalo attivo) e, senza un account, circa due mesi dopo l'ultimo utilizzo dell'app (con un account, alcuni dati di servizio, come la data dell'ultimo utilizzo e il numero di transazione dell'abbonamento App Store, si cancellano altrettanto presto e si ricreano al primo uso successivo); un piano regalato una settimana dopo la sua fine, e l'ID Telegram registrato con un codice
 promozionale quando il codice viene eliminato (sezione 4). La conservazione da parte
 di un provider cloud che hai scelto è regolata dalla policy di quel provider.</p>
 
@@ -538,14 +567,20 @@ diritto di proporre reclamo all'autorità di controllo: in Italia il
 <a href="https://www.garanteprivacy.it" rel="noopener">Garante per la protezione dei dati personali</a>.</p>
 
 <h2>12. Cancellare i tuoi dati</h2>
-<p>Impostazioni → Account e abbonamento → <strong>Elimina account</strong> rimuove
-l'identificativo Apple, il nome e i dati della prova dal dispositivo e dal tuo
-portachiavi iCloud. Appunti e materie restano volutamente al loro posto: sono file
-tuoi, non dati di account. Disinstallando l'app viene rimosso tutto ciò che aveva
-salvato sul dispositivo. I dati dell'account tenuti dal ponte si cancellano da soli
-(sezione 10); per farli cancellare prima, scrivici come indicato nella sezione 11.</p>
-<p>La cancellazione dell'account non disdice l'abbonamento: quello si gestisce
-nell'app Impostazioni, sotto il tuo nome → Abbonamenti.</p>
+<p>Impostazioni → Account e abbonamento → <strong>Elimina account</strong> rimuove l'account
+dal ponte — metodi di accesso, dati dell'account, indirizzo email e file ancora sul server — e,
+per Sign in with Apple, revoca l'accesso presso Apple; rimuove anche l'identificativo, il nome e
+i dati della prova dal dispositivo e dal tuo portachiavi iCloud. Appunti e materie restano
+volutamente al loro posto: sono file tuoi, non dati di account. Disinstallando l'app viene
+rimosso tutto ciò che aveva salvato sul dispositivo.</p>
+<p>Sul ponte restano soltanto, per un tempo limitato: i contatori di consumo, che scadono da
+soli entro circa due mesi; l'elenco dei codici promozionali già riscattati; e un'impronta non
+reversibile dell'account cancellato e dell'identità usata per la prova gratuita, per un anno,
+per evitare che cancellare e rientrare dia una prova nuova. I dati tenuti senza un account si
+cancellano da soli (sezione 10); per farli cancellare prima, scrivici come indicato nella
+sezione 11.</p>
+<p>La cancellazione dell'account non disdice l'abbonamento: quello Apple si gestisce
+nell'app Impostazioni, sotto il tuo nome → Abbonamenti, quello web dal portale di Polar.</p>
 
 <h2>13. Trasferimenti extra-UE</h2>
 <p>Il motore locale con la trascrizione Whisper non comporta alcun trasferimento.
