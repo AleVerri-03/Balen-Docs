@@ -182,7 +182,9 @@ embedding model (through the relay, or with your Mistral key) to build the searc
 with processing on the server that index is not made on your device. Your own key travels only with the job: it stays in the server's memory while
 the job runs and is never written to storage.</p>
 <p><strong>How long:</strong> the lecture files are deleted as soon as the processing
-succeeds; if it fails they are kept at most 24 hours so you can retry, and an upload
+succeeds; if it fails they are kept at most 24 hours so you can retry, together with
+the text already transcribed from the lecture (so the transcription is not paid for
+again on the retry), which is deleted with them; an upload
 that is never completed is deleted after 24 hours. The notes produced stay on the server
 at most 7 days, until your devices download them. The relay also keeps, with the job,
 its state, the lecture and subject names, the settings and the time it took, for the
@@ -449,8 +451,9 @@ chiave Mistral) per costruire l'indice di ricerca: con l'elaborazione sul server
 non si fa sul tuo dispositivo. Una tua chiave viaggia solo con il lavoro: resta
 nella memoria del server mentre il lavoro gira e non viene mai scritta su disco.</p>
 <p><strong>Per quanto tempo:</strong> i file della lezione vengono cancellati appena
-l'elaborazione riesce; se non riesce restano al massimo 24 ore per poterla riprovare, e
-un caricamento mai completato si cancella dopo 24 ore. Gli appunti prodotti restano sul
+l'elaborazione riesce; se non riesce restano al massimo 24 ore per poterla riprovare,
+insieme al testo già trascritto della lezione (per non ripagare la trascrizione al nuovo
+tentativo), che si cancella con loro; un caricamento mai completato si cancella dopo 24 ore. Gli appunti prodotti restano sul
 server al massimo 7 giorni, finché i tuoi dispositivi non li scaricano. Con il lavoro il
 ponte tiene anche il suo stato, i nomi della lezione e della materia, le impostazioni e
 il tempo impiegato, per gli stessi tempi, insieme al registro tecnico dell'elaborazione
