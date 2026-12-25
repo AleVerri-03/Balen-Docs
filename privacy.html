@@ -26,7 +26,7 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 7 · effective 22 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+<p class="meta">Version 7 · effective 22 December 2026 · updated 25 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
 Changed in this version: accounts (sign-in with Apple, Google, an email code or a passkey), how long account data is kept and how to delete it, subscriptions tied to the account, and on-device transcription with server processing (sections 4, 5, 6, 7, 10 and 12).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
@@ -145,7 +145,12 @@ and, if you have a subscription, its App Store transaction number. Nothing else 
 
 <p><strong>Gifted plans and promo codes:</strong> if you receive a gifted plan or redeem a
 promo code, the relay keeps the plan, its end date and the code under your account
-code until one week after the gift ends. Promo codes can be redeemed through our
+code until one week after the gift ends. To respect the limit of each code, it also keeps
+which account codes have redeemed it. Promo codes can be redeemed on our
+<a href="riscatta.html">activation page</a>: you send only your account code and the promo
+code, and to stop repeated guessing the relay counts the attempts coming from your IP address,
+keeping only a non-reversible fingerprint of it that is deleted by the next daily cleanup
+after the hour in which it was made. They can also be redeemed through our
 Telegram bot: in that case the relay also records your numeric Telegram ID next to the
 code, to stop the same person from redeeming it more than once, until the promo code is
 deleted. Your messages to the bot pass through Telegram, under Telegram's terms.</p>
@@ -317,7 +322,7 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 7 · in vigore dal 22 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+<p class="meta">Versione 7 · in vigore dal 22 dicembre 2026 · aggiornata il 25 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
 Novità di questa versione: gli account (accesso con Apple, Google, un codice via email o una passkey), per quanto tempo si conservano i dati dell'account e come cancellarli, gli abbonamenti legati all'account e la trascrizione sul dispositivo con l'elaborazione sul server (sezioni 4, 5, 6, 7, 10 e 12).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
@@ -431,8 +436,13 @@ se hai un abbonamento, il suo numero di transazione dell'App Store. Nient'altro 
 
 <p><strong>Piani regalati e codici promozionali:</strong> se ricevi un piano in regalo o
 riscatti un codice promozionale, il ponte conserva il piano, la sua scadenza e il codice
-sotto il tuo codice account fino a una settimana dopo la fine del regalo. I codici
-promozionali si possono riscattare con il nostro Bot Telegram: in quel caso il ponte
+sotto il tuo codice account fino a una settimana dopo la fine del regalo. Per rispettare il
+tetto di ogni codice conserva anche quali codici account lo hanno riscattato. I codici
+promozionali si possono riscattare sulla nostra <a href="riscatta.html">pagina di
+attivazione</a>: mandi solo il codice account e il codice promozionale, e per impedire i
+tentativi a ripetizione il ponte conta quelli che arrivano dal tuo indirizzo IP, di cui tiene
+solo un'impronta non reversibile, cancellata alla prima pulizia giornaliera dopo l'ora del
+tentativo. Si possono riscattare anche con il nostro Bot Telegram: in quel caso il ponte
 registra anche il tuo ID Telegram numerico accanto al codice, per evitare che la stessa
 persona lo riscatti più volte, finché il codice promozionale non viene eliminato. I
 messaggi che scrivi al Bot passano da Telegram, alle condizioni di Telegram.</p>

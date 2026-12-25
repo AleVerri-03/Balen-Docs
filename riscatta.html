@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Balèn — Attiva il tuo codice</title>
+<link rel="stylesheet" href="style.css">
+<link rel="icon" type="image/png" href="icon.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<style>
+  label { display: block; font-weight: 650; margin: var(--space-md) 0 6px; }
+  input {
+    width: 100%; font: inherit; font-family: var(--font-mono); text-transform: uppercase;
+    padding: 12px 14px; border-radius: 12px; border: 1px solid var(--hairline);
+    background: var(--surface); color: var(--text);
+  }
+  button {
+    font: inherit; font-weight: 600; cursor: pointer; border: 0; border-radius: 12px; padding: 12px 18px;
+    background: var(--primary); color: var(--on-primary);
+  }
+  button:disabled { opacity: 0.55; cursor: default; }
+  button.quiet { background: var(--sunken); color: var(--text); }
+  .row { display: flex; gap: var(--space-xs); }
+  .row input { min-width: 0; }
+  #go { width: 100%; margin-top: var(--space-lg); }
+  #result:empty { display: none; }
+  #result.ok strong { color: var(--success); }
+  #result.ko strong { color: var(--error); }
+  .langs button { padding: 6px 14px; border-radius: 999px; font-size: var(--text-footnote); font-weight: 500; background: var(--sunken); color: var(--text-2); }
+  .langs button[aria-pressed="true"] { background: var(--primary); color: var(--on-primary); }
+</style>
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <div class="mark">🎓</div>
+    <strong>Balèn</strong>
+    <nav class="site">
+      <a href="index.html" data-t="support"></a>
+      <a href="privacy.html">Privacy</a>
+      <a href="terms.html" data-t="terms"></a>
+    </nav>
+  </div>
+</header>
+
+<main class="wrap">
+<ul class="langs" id="langs"></ul>
+<h1 data-t="title"></h1>
+<p class="lede" data-t="lede"></p>
+
+<div class="card">
+  <ol>
+    <li><span data-t="step1"></span> <a href="download.html" data-t="download"></a></li>
+    <li data-t="step2"></li>
+    <li data-t="step3"></li>
+    <li data-t="step4"></li>
+  </ol>
+</div>
+
+<form id="form" novalidate>
+  <label for="account" data-t="accountLabel"></label>
+  <div class="row">
+    <input id="account" name="account" placeholder="K7F3Q-9XM2A" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+    <button type="button" class="quiet" id="paste" data-t="paste" hidden></button>
+  </div>
+  <label for="code" data-t="codeLabel"></label>
+  <input id="code" name="code" autocomplete="off" autocapitalize="characters" spellcheck="false" maxlength="40">
+  <button type="submit" id="go" data-t="activate"></button>
+</form>
+
+<div class="card" id="result" role="status" aria-live="polite"></div>
+
+<p class="meta" data-t="note"></p>
+</main>
+
+<script>
+"use strict";
+const API = "https://aiuniversity-mistral-proxy.aleverri.workers.dev/redeem";
+
+// I nomi fra «» sono quelli che l'app mostra davvero (L10nStrings.swift): se cambiano lì, cambiano qui.
+const T = {
+  it: { name: "Italiano", support: "Supporto", terms: "Termini", title: "Attiva il tuo codice", lede: "Hai ricevuto un codice Balèn? Attivalo qui in un minuto.",
+    step1: "Apri Balèn sul tuo dispositivo.", download: "Non ce l'hai? Scaricala.", step2: "Vai in Impostazioni → Account e abbonamento ed entra con il tuo account.", step3: "Tocca il bottone accanto a «Codice account» per copiarlo.", step4: "Torna qui, incollalo e premi «Attiva».",
+    accountLabel: "Il tuo Codice account", codeLabel: "Codice promozionale", paste: "Incolla", activate: "Attiva", wait: "Un momento…",
+    note: "Non serve la carta e non ci sono addebiti: alla scadenza il piano finisce da solo. Se hai già un abbonamento a pagamento, non usare il codice.",
+    ok: "Fatto! Il piano {plan} è attivo fino al {date}.", okMore: "Torna nell'app: compare entro pochi secondi. Se non lo vedi, chiudila e riaprila.",
+    bad_account: "Il Codice account non è completo: sono 10 caratteri. Copialo dall'app con il bottone, senza riscriverlo.", bad_code: "Il codice promozionale non è valido.",
+    unknown_account: "Non trovo questo account. Apri l'app, controlla di essere entrato, aspetta un minuto e riprova.", no_code: "Questo codice promozionale non esiste o è scaduto.",
+    already: "Hai già usato questo codice con il tuo account.", full: "Peccato: i posti di questo codice sono finiti.", higher_plan: "Hai già un piano più alto: il codice non serve.",
+    too_many: "Troppi tentativi da questa rete. Riprova fra un'ora.", error: "Qualcosa non ha funzionato. Riprova fra poco." },
+  en: { name: "English", support: "Support", terms: "Terms", title: "Activate your code", lede: "Got a Balèn code? Activate it here in a minute.",
+    step1: "Open Balèn on your device.", download: "Don't have it? Get it.", step2: "Go to Settings → Account & subscription and sign in.", step3: "Tap the button next to “Account code” to copy it.", step4: "Come back here, paste it and press “Activate”.",
+    accountLabel: "Your Account code", codeLabel: "Promo code", paste: "Paste", activate: "Activate", wait: "One moment…",
+    note: "No card needed and nothing is charged: the plan simply ends on its date. If you already pay for a subscription, do not use the code.",
+    ok: "Done! The {plan} plan is active until {date}.", okMore: "Go back to the app: it appears within a few seconds. If it doesn't, close the app and open it again.",
+    bad_account: "The Account code is incomplete: it has 10 characters. Copy it with the button in the app instead of typing it.", bad_code: "The promo code is not valid.",
+    unknown_account: "I can't find this account. Open the app, make sure you are signed in, wait a minute and try again.", no_code: "This promo code does not exist or has expired.",
+    already: "You have already used this code on your account.", full: "Sorry, all places for this code have been taken.", higher_plan: "You already have a higher plan: you don't need the code.",
+    too_many: "Too many attempts from this network. Try again in an hour.", error: "Something went wrong. Please try again shortly." },
+  es: { name: "Español", support: "Soporte", terms: "Términos", title: "Activa tu código", lede: "¿Tienes un código de Balèn? Actívalo aquí en un minuto.",
+    step1: "Abre Balèn en tu dispositivo.", download: "¿No la tienes? Descárgala.", step2: "Ve a Ajustes → Cuenta y suscripción e inicia sesión.", step3: "Toca el botón junto a «Código de cuenta» para copiarlo.", step4: "Vuelve aquí, pégalo y pulsa «Activar».",
+    accountLabel: "Tu Código de cuenta", codeLabel: "Código promocional", paste: "Pegar", activate: "Activar", wait: "Un momento…",
+    note: "No hace falta tarjeta y no hay cargos: el plan termina solo en su fecha. Si ya pagas una suscripción, no uses el código.",
+    ok: "¡Listo! El plan {plan} está activo hasta el {date}.", okMore: "Vuelve a la app: aparece en unos segundos. Si no, ciérrala y ábrela de nuevo.",
+    bad_account: "El Código de cuenta está incompleto: tiene 10 caracteres. Cópialo con el botón de la app en lugar de escribirlo.", bad_code: "El código promocional no es válido.",
+    unknown_account: "No encuentro esta cuenta. Abre la app, comprueba que has iniciado sesión, espera un minuto y vuelve a intentarlo.", no_code: "Este código promocional no existe o ha caducado.",
+    already: "Ya has usado este código en tu cuenta.", full: "Lo sentimos, ya no quedan plazas para este código.", higher_plan: "Ya tienes un plan superior: no necesitas el código.",
+    too_many: "Demasiados intentos desde esta red. Vuelve a intentarlo en una hora.", error: "Algo ha fallado. Inténtalo de nuevo en un momento." },
+  fr: { name: "Français", support: "Assistance", terms: "Conditions", title: "Activez votre code", lede: "Vous avez un code Balèn ? Activez-le ici en une minute.",
+    step1: "Ouvrez Balèn sur votre appareil.", download: "Vous ne l'avez pas ? Téléchargez-la.", step2: "Allez dans Réglages → Compte et abonnement et connectez-vous.", step3: "Touchez le bouton à côté de « Code du compte » pour le copier.", step4: "Revenez ici, collez-le et appuyez sur « Activer ».",
+    accountLabel: "Votre Code du compte", codeLabel: "Code promotionnel", paste: "Coller", activate: "Activer", wait: "Un instant…",
+    note: "Aucune carte n'est demandée et rien n'est débité : la formule s'arrête seule à sa date. Si vous payez déjà un abonnement, n'utilisez pas le code.",
+    ok: "C'est fait ! La formule {plan} est active jusqu'au {date}.", okMore: "Revenez dans l'app : elle apparaît en quelques secondes. Sinon, fermez l'app et rouvrez-la.",
+    bad_account: "Le Code du compte est incomplet : il compte 10 caractères. Copiez-le avec le bouton de l'app au lieu de le retaper.", bad_code: "Le code promotionnel n'est pas valide.",
+    unknown_account: "Je ne trouve pas ce compte. Ouvrez l'app, vérifiez que vous êtes connecté, attendez une minute et réessayez.", no_code: "Ce code promotionnel n'existe pas ou a expiré.",
+    already: "Vous avez déjà utilisé ce code avec votre compte.", full: "Désolé, toutes les places de ce code sont prises.", higher_plan: "Vous avez déjà une formule supérieure : le code est inutile.",
+    too_many: "Trop de tentatives depuis ce réseau. Réessayez dans une heure.", error: "Quelque chose n'a pas fonctionné. Réessayez bientôt." },
+  de: { name: "Deutsch", support: "Support", terms: "Bedingungen", title: "Aktiviere deinen Code", lede: "Du hast einen Balèn-Code? Aktiviere ihn hier in einer Minute.",
+    step1: "Öffne Balèn auf deinem Gerät.", download: "Noch nicht installiert? Lade sie herunter.", step2: "Gehe zu Einstellungen → Konto & Abo und melde dich an.", step3: "Tippe auf die Taste neben „Kontocode“, um ihn zu kopieren.", step4: "Komm hierher zurück, füge ihn ein und tippe auf „Aktivieren“.",
+    accountLabel: "Dein Kontocode", codeLabel: "Aktionscode", paste: "Einfügen", activate: "Aktivieren", wait: "Einen Moment…",
+    note: "Keine Karte nötig und nichts wird abgebucht: Das Paket endet von selbst am Ablaufdatum. Wenn du schon ein Abo bezahlst, nutze den Code nicht.",
+    ok: "Fertig! Das Paket {plan} ist bis zum {date} aktiv.", okMore: "Geh zurück in die App: Es erscheint nach wenigen Sekunden. Falls nicht, schließe die App und öffne sie erneut.",
+    bad_account: "Der Kontocode ist unvollständig: Er hat 10 Zeichen. Kopiere ihn mit der Taste in der App, statt ihn abzutippen.", bad_code: "Der Aktionscode ist ungültig.",
+    unknown_account: "Ich finde dieses Konto nicht. Öffne die App, prüfe, ob du angemeldet bist, warte eine Minute und versuche es erneut.", no_code: "Dieser Aktionscode existiert nicht oder ist abgelaufen.",
+    already: "Du hast diesen Code mit deinem Konto schon benutzt.", full: "Schade, alle Plätze für diesen Code sind vergeben.", higher_plan: "Du hast schon ein höheres Paket: Den Code brauchst du nicht.",
+    too_many: "Zu viele Versuche aus diesem Netz. Versuche es in einer Stunde erneut.", error: "Etwas hat nicht geklappt. Versuche es gleich noch einmal." },
+  zh: { name: "中文", support: "支持", terms: "条款", title: "激活你的代码", lede: "收到了 Balèn 代码？在这里一分钟即可激活。",
+    step1: "在你的设备上打开 Balèn。", download: "还没有？下载应用。", step2: "前往“设置 → 账户与订阅”并登录。", step3: "点按“账户代码”旁的按钮复制代码。", step4: "回到本页，粘贴代码并点按“激活”。",
+    accountLabel: "你的账户代码", codeLabel: "促销代码", paste: "粘贴", activate: "激活", wait: "请稍候…",
+    note: "无需银行卡，也不会扣费：方案到期后自动结束。如果你已经在付费订阅，请不要使用此代码。",
+    ok: "完成！{plan} 方案有效期至 {date}。", okMore: "回到应用：几秒钟内即可看到。如果没有，请关闭应用后重新打开。",
+    bad_account: "账户代码不完整：应为 10 个字符。请用应用中的按钮复制，不要手动输入。", bad_code: "促销代码无效。",
+    unknown_account: "找不到此账户。请打开应用，确认已登录，等待一分钟后再试。", no_code: "此促销代码不存在或已过期。",
+    already: "你的账户已经用过此代码。", full: "很遗憾，此代码的名额已用完。", higher_plan: "你已有更高的方案，无需使用代码。",
+    too_many: "来自此网络的尝试次数过多，请一小时后再试。", error: "出了点问题，请稍后再试。" },
+};
+
+const $ = (id) => document.getElementById(id);
+const params = new URLSearchParams(location.search);
+const preferred = (params.get("lang") || navigator.language || "en").slice(0, 2).toLowerCase();
+let lang = T[preferred] ? preferred : "en";
+let last = null; // l'ultima risposta, per ritradurla se si cambia lingua
+
+function show() {
+  const box = $("result");
+  box.textContent = "";
+  box.className = "card";
+  if (!last) return;
+  const s = T[lang];
+  const title = document.createElement("strong");
+  const p = document.createElement("p");
+  if (last.ok) {
+    const date = new Date(last.until).toLocaleDateString(lang, { day: "numeric", month: "long", year: "numeric" });
+    title.textContent = s.ok.replace("{plan}", last.tier === "pro" ? "Pro" : "Plus").replace("{date}", date);
+    p.textContent = s.okMore;
+    box.classList.add("ok");
+  } else {
+    title.textContent = s[last.reason] || s.error;
+    box.classList.add("ko");
+  }
+  box.append(title, p);
+}
+
+function translate() {
+  document.documentElement.lang = lang;
+  document.title = "Balèn — " + T[lang].title;
+  for (const el of document.querySelectorAll("[data-t]")) el.textContent = T[lang][el.dataset.t];
+  for (const b of $("langs").querySelectorAll("button")) b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+  show();
+}
+
+for (const key of Object.keys(T)) {
+  const li = document.createElement("li");
+  const b = document.createElement("button");
+  b.type = "button";
+  b.dataset.lang = key;
+  b.textContent = T[key].name;
+  b.addEventListener("click", () => { lang = key; translate(); });
+  li.append(b);
+  $("langs").append(li);
+}
+
+// Il link della campagna porta il codice già scritto: riscatta.html?codice=PMDS
+$("code").value = (params.get("codice") || params.get("code") || "").slice(0, 40);
+
+if (navigator.clipboard && navigator.clipboard.readText) {
+  $("paste").hidden = false;
+  $("paste").addEventListener("click", async () => {
+    try { $("account").value = (await navigator.clipboard.readText()).trim().slice(0, 40); }
+    catch { $("account").focus(); } // permesso negato: si incolla a mano
+  });
+}
+
+$("form").addEventListener("submit", async (e) => {
+  e.preventDefault();
+  const account = $("account").value.trim();
+  const code = $("code").value.trim();
+  if (account.replace(/[\s-]/g, "").length !== 10) { last = { ok: false, reason: "bad_account" }; show(); return; }
+  if (!code) { last = { ok: false, reason: "bad_code" }; show(); return; }
+  const go = $("go");
+  go.disabled = true;
+  go.textContent = T[lang].wait;
+  try {
+    const res = await fetch(API, { method: "POST", headers: { "content-type": "application/json" }, body: JSON.stringify({ account, code }) });
+    last = await res.json();
+  } catch {
+    last = { ok: false, reason: "error" };
+  }
+  go.disabled = false;
+  go.textContent = T[lang].activate;
+  show();
+  $("result").scrollIntoView({ behavior: "smooth", block: "nearest" });
+});
+
+translate();
+</script>
+</body>
+</html>
