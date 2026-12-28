@@ -26,8 +26,8 @@
 <main class="wrap">
 
 <h1>Privacy Policy</h1>
-<p class="meta">Version 7 · effective 22 December 2026 · updated 25 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
-Changed in this version: accounts (sign-in with Apple, Google, an email code or a passkey), how long account data is kept and how to delete it, subscriptions tied to the account, and on-device transcription with server processing (sections 4, 5, 6, 7, 10 and 12).<br>
+<p class="meta">Version 8 · effective 28 December 2026 · applies to Balèn for iOS, iPadOS and macOS and to the Windows and Linux apps.<br>
+Changed in this version: with processing on the server, the lecture can now be transcribed by Cohere Transcribe 2 Nano, a model we run ourselves in the European Union (sections 3 and 4).<br>
 Italian version below — <a href="#it">vai alla versione italiana</a>. In case of discrepancy the Italian text prevails.</p>
 
 <div class="card accent">
@@ -67,6 +67,7 @@ content of your lectures, see section 9.</p>
   <li><strong>Whisper</strong> (WhisperKit on iPhone, iPad and Mac, whisper.cpp on Windows and Linux) runs entirely on your device: the audio does not leave it. On Windows and Linux its model is downloaded once, the first time it is needed, from our server or from Hugging Face; the download carries no data about you or your lectures.</li>
   <li><strong>Apple Speech</strong> (iPhone, iPad and Mac) uses Apple's speech recognition, which can send the audio to Apple's servers, under Apple's terms.</li>
   <li><strong>Voxtral</strong> (Mistral AI) sends the lecture audio to Mistral, France (EU), through our relay with the included processing or directly with your own Mistral key. It is the default when the included processing is available (on the desktop app, with a subscription; without one, the desktop app transcribes with Whisper), and it is billed per minute of audio, to your plan's allowance or to your own Mistral account.</li>
+  <li><strong>Cohere Nano</strong> (processing on the server only): the model runs on our servers in the EU; the audio does not go to Mistral or to Cohere.</li>
 </ul>
 <p>Beyond that, what changes between engines is where the notes are generated:</p>
 
@@ -76,6 +77,11 @@ content of your lectures, see section 9.</p>
     <td><strong>Local</strong> (LM Studio)</td>
     <td>Nothing</td>
     <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Cohere Nano transcription</strong> (processing on the server)</td>
+    <td>The lecture audio</td>
+    <td>Our own server on Cloudflare's infrastructure, in the EU. Cohere publishes the model and receives nothing.</td>
   </tr>
   <tr>
     <td><strong>Voxtral transcription</strong> (default when the included processing is available)</td>
@@ -178,8 +184,10 @@ start during the upload — or the audio and slides), the processing
 settings, the subject context and, if there is one, the subject's library. They are
 stored in Cloudflare R2 with EU jurisdiction, under a fingerprint of your account
 identifier, and processed in a container on Cloudflare's infrastructure: the lecture is
-prepared (audio, slide images, PDF), transcribed by Mistral (Voxtral) and turned into
-notes by the engine you chose — Mistral through the relay, or Gemini or Qwen with your
+prepared (audio, slide images, PDF), transcribed — by Cohere Transcribe 2 Nano, a model we run
+ourselves on Cloudflare's infrastructure in the European Union, or by Mistral (Voxtral) if you
+chose it, if your version of the app does not offer Nano yet, or if Nano cannot transcribe a part —
+and turned into notes by the engine you chose — Mistral through the relay, or Gemini or Qwen with your
 own key. If the subject has a library, the text of its passages is also sent to Mistral's
 embedding model (through the relay, or with your Mistral key) to build the search index:
 with processing on the server that index is not made on your device. If you choose transcription on your device (Whisper or Apple Speech), the lecture is transcribed there and the server receives the transcribed text, the video without its audio track (or the slides) and the other lecture files: the audio is not sent to the server or to Mistral (Voxtral); with Apple Speech the audio may be sent to Apple's servers, under Apple's terms. Your own key travels only with the job: it stays in the server's memory while
@@ -322,8 +330,8 @@ a new date, and the app will ask you to accept the updated terms on launch.</p>
 <hr style="margin:56px 0; border:0; border-top:1px solid var(--border)">
 
 <h1 id="it">Informativa sulla privacy</h1>
-<p class="meta">Versione 7 · in vigore dal 22 dicembre 2026 · aggiornata il 25 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
-Novità di questa versione: gli account (accesso con Apple, Google, un codice via email o una passkey), per quanto tempo si conservano i dati dell'account e come cancellarli, gli abbonamenti legati all'account e la trascrizione sul dispositivo con l'elaborazione sul server (sezioni 4, 5, 6, 7, 10 e 12).<br>
+<p class="meta">Versione 8 · in vigore dal 28 dicembre 2026 · vale per Balèn su iOS, iPadOS e macOS e per le app per Windows e Linux.<br>
+Novità di questa versione: con l'elaborazione sul server la lezione ora può essere trascritta da Cohere Transcribe 2 Nano, un modello che eseguiamo noi nell'Unione Europea (sezioni 3 e 4).<br>
 Questo testo italiano prevale in caso di divergenza con la versione inglese.</p>
 
 <div class="card accent">
@@ -364,6 +372,7 @@ contenuto delle tue lezioni vedi la sezione 9.</p>
   <li><strong>Whisper</strong> (WhisperKit su iPhone, iPad e Mac, whisper.cpp su Windows e Linux) gira interamente sul tuo dispositivo: l'audio non esce. Su Windows e Linux il suo modello si scarica una volta, la prima volta che serve, dal nostro server o da Hugging Face; il download non porta nessun dato su di te o sulle tue lezioni.</li>
   <li><strong>Apple Speech</strong> (iPhone, iPad e Mac) usa il riconoscimento vocale di Apple, che può inviare l'audio ai server di Apple, alle condizioni di Apple.</li>
   <li><strong>Voxtral</strong> (Mistral AI) invia l'audio della lezione a Mistral, Francia (UE), tramite il nostro ponte con l'elaborazione inclusa o direttamente con la tua chiave Mistral. È il predefinito quando è disponibile l'elaborazione inclusa (nell'app desktop, con un abbonamento; senza, l'app desktop trascrive con Whisper) e si paga a minuto di audio, sulla riserva del tuo piano o sul tuo account Mistral.</li>
+  <li><strong>Cohere Nano</strong> (solo elaborazione sul server): il modello gira sui nostri server nell'UE; l'audio non va a Mistral né a Cohere.</li>
 </ul>
 <p>Per il resto, ciò che cambia tra i motori è dove vengono generati gli appunti:</p>
 
@@ -373,6 +382,11 @@ contenuto delle tue lezioni vedi la sezione 9.</p>
     <td><strong>Locale</strong> (LM Studio)</td>
     <td>Nulla</td>
     <td>—</td>
+  </tr>
+  <tr>
+    <td><strong>Trascrizione Cohere Nano</strong> (elaborazione sul server)</td>
+    <td>L'audio della lezione</td>
+    <td>Un nostro server sull'infrastruttura di Cloudflare, nell'UE. Cohere pubblica il modello e non riceve nulla.</td>
   </tr>
   <tr>
     <td><strong>Trascrizione Voxtral</strong> (predefinita quando è disponibile l'elaborazione inclusa)</td>
@@ -470,8 +484,10 @@ parte durante il caricamento — oppure l'audio e le slide), le impostazioni
 dell'elaborazione, il contesto della materia e, se c'è, la biblioteca della materia.
 Sono archiviati in Cloudflare R2 con giurisdizione UE, sotto un'impronta del tuo
 identificativo, ed elaborati in un container sull'infrastruttura di Cloudflare: la
-lezione viene preparata (audio, immagini delle slide, PDF), trascritta da Mistral
-(Voxtral) e trasformata in appunti dal motore che hai scelto — Mistral tramite il ponte,
+lezione viene preparata (audio, immagini delle slide, PDF), trascritta — da Cohere
+Transcribe 2 Nano, un modello che eseguiamo noi sull'infrastruttura di Cloudflare nell'Unione
+Europea, oppure da Mistral (Voxtral) se l'hai scelto, se la tua versione dell'app non offre
+ancora Nano o se Nano non riesce con un pezzo — e trasformata in appunti dal motore che hai scelto — Mistral tramite il ponte,
 oppure Gemini o Qwen con la tua chiave. Se la materia ha una biblioteca, il testo dei suoi
 brani viene inviato anche al modello di vettori di Mistral (tramite il ponte, o con la tua
 chiave Mistral) per costruire l'indice di ricerca: con l'elaborazione sul server quell'indice
