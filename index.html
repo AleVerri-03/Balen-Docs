@@ -3,12 +3,13 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Balèn — Support</title>
+<title>Balèn — Turn lectures into study notes</title>
+<meta name="description" content="Balèn turns lecture recordings into structured study notes, on iPhone, iPad, Mac, Windows and Linux.">
 <link rel="stylesheet" href="style.css">
 <link rel="icon" type="image/png" href="icon.png">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 </head>
-<body>
+<body class="home">
 
 <header class="site">
   <div class="wrap">
@@ -25,67 +26,100 @@
 
 <main class="wrap">
 
-<h1>Support</h1>
-<p class="lede">Balèn turns lecture recordings into structured study notes, on your device or through the AI engine you choose.</p>
+<section class="hero">
+  <div>
+    <h1>Turn your lectures into study notes</h1>
+    <p class="lede">Add the recording of a lecture. Balèn transcribes it, picks up the slides and pictures that matter, and writes notes you can read, correct and keep.</p>
+    <div class="cta">
+      <a class="btn" href="https://apps.apple.com/it/app/bal%C3%A8n/id6795890365"><small>iPhone, iPad, Mac</small>App Store</a>
+      <a class="btn" href="https://apps.microsoft.com/detail/9PMHMK7V4HGD"><small>Windows</small>Microsoft Store</a>
+      <a class="btn alt" href="download.html"><small>Linux and other options</small>All downloads</a>
+    </div>
+    <p class="meta">Free to start. Available in English, Italian, Spanish, French, German and Chinese.</p>
+  </div>
+  <img src="img/hero.jpg" width="1200" height="1175" alt="The Notes screen in Balèn on iPad, with lectures grouped into coloured subjects">
+</section>
 
+<h2>Three steps</h2>
+<ol class="steps">
+  <li class="card"><h3>Add a lecture</h3><p>A video, or an audio recording together with the lecturer's PDF slides. You can queue several.</p></li>
+  <li class="card"><h3>Choose the detail</h3><p>Pick a subject and one of five levels, from a quick recap to a full write-up.</p></li>
+  <li class="card"><h3>Study your notes</h3><p>Headings, sections, timestamps and pictures from the lecture, ready to edit and export.</p></li>
+</ol>
+
+<h2>Made for studying</h2>
+<div class="grid">
+  <div class="card"><h3>Subjects</h3><p>Every course with its own colour and symbol, and search across all your notes.</p></div>
+  <div class="card"><h3>Edit on the page</h3><p>Format text, highlight and arrange pictures. On iPad you can draw with Apple Pencil.</p></div>
+  <div class="card"><h3>Course library</h3><p>Add the course PDFs to a subject: definitions and formulas get more precise, with the page cited.</p></div>
+  <div class="card"><h3>Export</h3><p>PDF with ready-made or custom layouts. Word (.docx) in the Windows and Linux apps.</p></div>
+  <div class="card"><h3>Picks up where it stopped</h3><p>If a long lecture is interrupted, processing resumes instead of starting again.</p></div>
+  <div class="card"><h3>Your files stay yours</h3><p>Notes are plain Markdown on your device. Sync with iCloud on Apple devices; on Windows and Linux you can use a Google Drive, OneDrive or Dropbox folder (experimental).</p></div>
+</div>
+
+<h2>A look inside</h2>
+<div class="shots" tabindex="0" role="region" aria-label="Screenshots">
+  <img src="img/queue.jpg" width="720" height="960" loading="lazy" alt="Add a lecture, get structured notes: the lecture queue">
+  <img src="img/edit.jpg" width="720" height="960" loading="lazy" alt="Edit your notes right on the page: highlights and hand-drawn marks">
+  <img src="img/library.jpg" width="720" height="960" loading="lazy" alt="Your course PDFs, cited by page: the course library of a subject">
+  <img src="img/export.jpg" width="720" height="960" loading="lazy" alt="Export a clean PDF, your way: page style and layout settings">
+</div>
+
+<h2>You choose where it is processed</h2>
+<p>The app tells you where your material is going before you use an engine.</p>
+<div class="grid two">
+  <div class="card"><h3>Included engine</h3><p>No setup beyond signing in. Content goes through our relay to Mistral AI, a European provider that does not train on API data.</p></div>
+  <div class="card"><h3>Balèn server <span class="tag">Plus and Pro</span></h3><p>Upload a long lecture and close the app: it is processed on our server, with files stored in the EU.</p></div>
+  <div class="card"><h3>Your own API key</h3><p>Use Google Gemini, Alibaba Qwen or Mistral under your own account and their terms.</p></div>
+  <div class="card"><h3>On your computer <span class="tag">Mac, Windows, Linux</span></h3><p>A model running in LM Studio with Whisper transcription: the lecture does not leave your computer.</p></div>
+</div>
+<p>Details in the <a href="privacy.html">privacy policy</a>.</p>
+
+<h2>Plans</h2>
+<div class="grid">
+  <div class="card"><h3>Free</h3><p>One lecture per day. On iPhone, iPad and Mac this is a 3-day trial; on Windows and Linux it is the free plan.</p></div>
+  <div class="card accent"><h3>Plus</h3><p>No daily limit with your own key or on your computer, a monthly allowance on the included engine, and the Balèn server.</p></div>
+  <div class="card"><h3>Pro</h3><p>Everything in Plus, with a larger monthly allowance and several lectures processed in parallel.</p></div>
+</div>
+<p>Plus and Pro are monthly subscriptions that renew automatically. You buy them through the App Store on Apple devices, or on the web from the Windows and Linux apps. The current price is shown before you buy. Notes you already made stay readable without a subscription.</p>
+
+<h2 id="support">Support</h2>
 <div class="card accent">
   <p style="margin:0"><strong>Need help?</strong> Write to
   <a href="mailto:info.balen.edu@gmail.com">info.balen.edu@gmail.com</a>.
-  Please include your device model, the app version (Settings → bottom of the page)
+  Please include your device model, the app version (in Settings)
   and the engine you were using — it makes the answer much faster.</p>
 </div>
 
-<h2>Frequently asked</h2>
+<h3>Frequently asked</h3>
 
-<h3>Does my lecture material leave my device?</h3>
-<p>It depends on the engine you pick, and the app tells you before every run:</p>
-<ul>
-  <li><strong>Local</strong> — a model running on your own computer through LM Studio, with on-device transcription (Whisper). Nothing is sent anywhere.</li>
-  <li><strong>Managed engine</strong> (included with a subscription) — transcript and slide images go to Mistral AI, a French provider that does not train on API data.</li>
-  <li><strong>Your own API key</strong> — content goes to Google or Alibaba under your own account and their terms.</li>
-</ul>
-<p>Speech-to-text depends on the transcription you choose: Whisper runs on your device,
-Apple Speech uses Apple's speech recognition (which can use Apple's servers), and Voxtral
-sends the lecture audio to Mistral AI in the EU. Voxtral is the default on the desktop app.
-Full details in the <a href="privacy.html">privacy policy</a>.</p>
+<details><summary>Does my lecture material leave my device?</summary>
+<p>It depends on what you choose. With a local model in LM Studio and Whisper transcription it stays on your computer. With the included engine or your own key, transcript and slide images are sent to the AI provider. With server processing, which is the default on Plus and Pro and can be switched off in Settings, the lecture is uploaded to our server in the EU.</p>
+<p>Speech-to-text: Whisper runs on your device; Apple Speech can use Apple's servers; Voxtral sends the audio to Mistral AI; on our server an open model we run in the EU can do it. Full details in the <a href="privacy.html">privacy policy</a>.</p></details>
 
-<h3>Do I need an API key?</h3>
-<p>For the cloud engines with your own key, yes — you create it with the provider
-and paste it in Settings → API Keys. The Local engine needs no key but requires
-LM Studio (or Ollama) running on your computer. The managed engine included with your plan needs no key.</p>
+<details><summary>Do I need an API key?</summary>
+<p>No. The included engine works after signing in. A key is only needed if you want to use your own account with Google, Alibaba or Mistral.</p></details>
 
-<h3>Why does processing stop before the end?</h3>
-<p>Long lectures are processed in parts. If one part fails — connection dropped,
-quota exhausted at the provider, app closed — the notes keep what was produced and
-mark the missing part. Starting the same lecture again resumes from where it
-stopped instead of redoing everything.</p>
+<details><summary>Why does processing stop before the end?</summary>
+<p>Long lectures are processed in parts. If one part fails — connection dropped, quota exhausted, app closed — the notes keep what was produced and mark the missing part. Starting the same lecture again resumes from where it stopped.</p></details>
 
-<h3>Where are my notes stored?</h3>
-<p>On your device, as plain Markdown files, plus the extracted frames. You can
-export them as PDF or share them anywhere. They are not stored on any server of
-ours, because there is no server.</p>
+<details><summary>Where are my notes stored?</summary>
+<p>On your device, as plain Markdown files with their pictures, and in the cloud folder you turn on. If a lecture is processed on our server, the lecture files are deleted as soon as the notes are ready, and the notes wait there at most 7 days for your devices.</p></details>
 
-<h3>How do I cancel my subscription?</h3>
-<p>Subscriptions are managed by Apple, not by us: open the Settings app → tap your
-name → <strong>Subscriptions</strong> → Balèn. Cancelling there stops the
-renewal; you keep access until the end of the period you already paid for.</p>
+<details><summary>How do I cancel my subscription?</summary>
+<p>If you subscribed on an Apple device: Settings app → your name → <strong>Subscriptions</strong> → Balèn. If you subscribed on the web: use the Polar portal, linked from the app. You keep access until the end of the period already paid.</p></details>
 
-<h3>How do I delete my account?</h3>
-<p>In the app: Settings → Account &amp; subscription → <strong>Delete account</strong>.
-It removes your Apple identifier, your name and your free-trial data from the device
-and from your iCloud. Your notes are kept — they are your files.</p>
-<p>Deleting the account does <strong>not</strong> cancel a subscription: that has to be
-done from the Settings app, as described above.</p>
+<details><summary>How do I delete my account?</summary>
+<p>In the app: Settings → Account &amp; subscription → <strong>Delete account</strong>. Your notes are kept: they are your files.</p>
+<p>Deleting the account does <strong>not</strong> cancel a subscription: cancel it first, as described above.</p></details>
 
-<h3>The free trial ended. What now?</h3>
-<p>The 3-day trial gives one lecture per day. When it ends you can still open,
-read, export and share every note you already generated — that never expires. To
-process new lectures you need Plus or Pro.</p>
+<details><summary>The free trial ended. What now?</summary>
+<p>You can still open, read, export and share every note you already made. To process new lectures on iPhone, iPad or Mac you need Plus or Pro.</p></details>
 
-<h2>Reporting a problem</h2>
-<p>If something failed during processing, the app can show you the log: after a run
-that did not complete, tap <em>Show the log</em>. Copying that text into your email
-tells us far more than a description ever could.</p>
+<details><summary>How do I report a problem?</summary>
+<p>If processing did not complete, the app can show you the log: tap <em>Show the log</em> and copy the text into your email.</p></details>
+
+<p class="meta">AI-generated notes can contain errors or omissions: always check them against your source. They are not official course material. Make sure you have the right to process the lectures you import.</p>
 
 </main>
 
